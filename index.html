@@ -41,6 +41,549 @@
     <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css" />
 
+
+<style id="book-library-redesign">
+/* Book library redesign - preserves the original book cards, images and URLs */
+
+/* Hero styles are maintained in the dedicated homepage hero block below. */
+
+.book-library-section {
+    padding: 34px 0 42px;
+    background: linear-gradient(135deg, #071d43 0%, #0b3264 48%, #17143c 100%);
+    position: relative;
+    overflow: hidden;
+}
+.book-library-section::before,
+.book-library-section::after {
+    content: "";
+    position: absolute;
+    width: 420px; height: 420px;
+    border: 2px solid rgba(76, 174, 225, .18);
+    border-radius: 50%;
+    pointer-events: none;
+}
+.book-library-section::before { left: -260px; top: 90px; }
+.book-library-section::after { right: -280px; bottom: 10px; }
+.book-library-section .floating-container {
+    position: relative;
+    z-index: 1;
+    max-width: 1420px;
+    margin: 0 auto !important;
+    padding: 26px 22px 20px !important;
+    background: #f9fbff !important;
+    border: 1px solid rgba(255,255,255,.7) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 18px 55px rgba(0,0,0,.22);
+}
+.book-library-heading {
+    display:flex; align-items:center; justify-content:space-between;
+    gap:18px; margin-bottom:18px; padding:0 4px 16px;
+    border-bottom:1px solid #dce5f1;
+}
+.book-library-heading h2 {
+    margin:0 0 4px; color:#102b50; font-size:clamp(22px,2.2vw,32px);
+    font-weight:800; letter-spacing:-.7px;
+}
+.book-library-heading p { margin:0; color:#52647b; font-size:13px; }
+.book-library-count {
+    flex:0 0 auto; background:linear-gradient(135deg,#082b55,#0b477e);
+    color:#fff; border-radius:14px; padding:11px 17px; text-align:center;
+    font-size:13px; font-weight:700; line-height:1.35;
+}
+.book-library-count span { display:block; font-size:10px; font-weight:400; opacity:.85; }
+.book-library-toolbar {
+    display:flex; align-items:center; justify-content:space-between;
+    flex-wrap:wrap; gap:10px; margin:0 0 17px;
+}
+.book-library-filters { display:flex; flex-wrap:wrap; gap:7px; }
+.book-filter {
+    border:1px solid #cbd7e6; background:#fff; color:#203b5d;
+    border-radius:30px; padding:8px 13px; font-size:11px; font-weight:700;
+    cursor:pointer; transition:.2s ease;
+}
+.book-filter:hover, .book-filter.active {
+    background:#ffca35; border-color:#ffca35; color:#172d4a;
+    box-shadow:0 4px 12px rgba(222,166,28,.18);
+}
+.book-search-wrap { position:relative; min-width:190px; max-width:230px; flex:1; }
+.book-search-wrap input {
+    width:100%; border:1px solid #cbd7e6; border-radius:30px;
+    padding:9px 36px 9px 14px; font-size:12px; outline:none;
+    background:#fff; color:#183454;
+}
+.book-search-wrap input:focus { border-color:#1c659e; box-shadow:0 0 0 3px rgba(28,101,158,.1); }
+.book-search-wrap i { position:absolute; right:13px; top:50%; transform:translateY(-50%); color:#174d7c; }
+.book-grid {
+    display:grid !important;
+    grid-template-columns:repeat(6,minmax(0,1fr));
+    gap:9px !important; margin:0 !important; padding:0 !important;
+}
+.book-grid > .book-card {
+    width:auto !important; max-width:none !important; flex:none !important;
+    padding:0 !important; margin:0 !important;
+}
+.book-card > div {
+    height:112px; min-width:0; display:grid;
+    grid-template-columns: minmax(58px, 39%) minmax(0,1fr);
+    grid-template-rows:minmax(0,1fr) auto;
+    gap:4px 9px; align-items:center;
+    padding:8px; background:#fff; border:1px solid #e4ebf4;
+    border-radius:12px; box-shadow:0 3px 10px rgba(20,52,88,.06);
+    transition:transform .2s ease, box-shadow .2s ease;
+}
+.book-card > div:hover {
+    transform:translateY(-3px); box-shadow:0 9px 20px rgba(20,52,88,.13);
+}
+.book-card .d-flex.justify-content-center {
+    grid-column:1; grid-row:1 / 3; width:100%; height:100%;
+    align-items:center; overflow:hidden;
+}
+.book-card .d-flex.justify-content-center a {
+    display:flex; width:100%; height:100%; align-items:center; justify-content:center;
+}
+.book-card img.hover-zoom {
+    width:100% !important; height:94px !important; max-width:76px;
+    object-fit:contain; display:block;
+}
+.book-card p.text-center {
+    grid-column:2; grid-row:1; align-self:center;
+    height:auto !important; margin:0 !important; padding:0 !important;
+    text-align:left !important; color:#172d49; font-size:11px !important;
+    line-height:1.25; font-weight:700; overflow:hidden;
+    display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical;
+}
+.book-card .d-flex.gap-4.my-5 {
+    grid-column:2; grid-row:2; margin:0 !important;
+    justify-content:flex-start !important; gap:0 !important;
+}
+.book-card .buyButton {
+    padding:5px 8px !important; border-radius:7px !important;
+    font-size:9px !important; line-height:1.1; white-space:nowrap;
+    background:#ffca35 !important; border:1px solid #efb51c !important;
+    color:#152d4a !important; box-shadow:none !important;
+}
+.book-card .amazon-icon { width:10px !important; height:10px !important; margin-left:3px; }
+.book-card[hidden] { display:none !important; }
+.book-library-empty {
+    display:none; text-align:center; color:#60738a; padding:28px 10px;
+    font-size:14px;
+}
+.book-library-pagination {
+    display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
+    gap:8px; margin:18px 0 0;
+}
+.book-page-btn {
+    min-width:36px; height:34px; padding:0 12px; border:1px solid #d6e0eb;
+    border-radius:8px; background:#fff; color:#183654; font-size:12px;
+    font-weight:700; cursor:pointer;
+}
+.book-page-btn.active, .book-page-btn:hover:not(:disabled) {
+    background:#0b3767; border-color:#0b3767; color:#fff;
+}
+.book-page-btn:disabled { opacity:.4; cursor:not-allowed; }
+.book-page-status { color:#6b7b8e; font-size:11px; margin:0 7px; }
+@media (min-width:1400px) {
+    .book-grid { grid-template-columns:repeat(6,minmax(0,1fr)); }
+}
+@media (max-width:1199px) and (min-width:992px) {
+    .book-grid { grid-template-columns:repeat(6,minmax(0,1fr)); }
+    .book-card > div { height:112px; }
+}
+@media (max-width:991px) and (min-width:768px) {
+    .book-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    .book-card > div { height:116px; }
+}
+@media (max-width:767px) {
+    .book-library-section { padding:22px 0; }
+    .book-library-section .floating-container { padding:18px 12px !important; border-radius:13px !important; }
+    .book-library-heading { align-items:flex-start; }
+    .book-library-heading h2 { font-size:21px; }
+    .book-library-heading p { font-size:11px; }
+    .book-library-count { padding:8px 10px; font-size:11px; }
+    .book-library-toolbar { align-items:stretch; }
+    .book-library-filters { width:100%; gap:6px; }
+    .book-filter { padding:7px 10px; font-size:10px; }
+    .book-search-wrap { max-width:none; min-width:100%; }
+    .book-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px !important; }
+    .book-card > div { height:105px; grid-template-columns:35% minmax(0,1fr); gap:4px 6px; padding:6px; }
+    .book-card img.hover-zoom { height:88px !important; max-width:64px; }
+    .book-card p.text-center { font-size:10px !important; -webkit-line-clamp:4; }
+    .book-card .buyButton { font-size:8px !important; padding:5px 6px !important; }
+}
+@media (max-width:360px) {
+    .book-grid { grid-template-columns:1fr; }
+    .book-card > div { height:112px; grid-template-columns:74px minmax(0,1fr); }
+}
+</style>
+
+
+<style id="reference-design-match">
+/* Full homepage visual pass to match the supplied navy / pale-blue reference */
+:root { --krish-navy:#082e5d; --krish-blue:#0c477d; --krish-gold:#ffca35; --krish-pale:#eef7ff; }
+html, body { background:#eef7ff !important; color:#132d4c; }
+body { font-family:Inter,Arial,sans-serif; }
+.navbar { background:#fff !important; min-height:48px; box-shadow:0 2px 12px rgba(7,35,69,.08); }
+.navbar .container { max-width:1240px; }
+.navbar .navbar-brand img { max-height:38px; width:auto; }
+.navbar .nav-link { color:#102b4d !important; font-size:12px; font-weight:700; padding:9px 13px !important; border-radius:22px; }
+.navbar .nav-link:hover { background:var(--krish-navy); color:#fff !important; }
+
+/* Social / publisher strip */
+.icon-grid { min-height:54px; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:12px; padding:8px 14px; background:#f7fbff; }
+.icon-grid .smallIcon { display:flex; align-items:center; justify-content:center; padding:0 8px; border-right:1px solid #d9e4ef; }
+.icon-grid .smallIcon:last-child { border:0; }
+.icon-grid img { object-fit:contain; }
+
+/* Library panel: six horizontal book cards per row, like the supplied reference */
+.book-library-section {
+    padding:18px 0 22px !important;
+    background:linear-gradient(135deg,#eaf6ff 0%,#f7fbff 52%,#e8f3ff 100%) !important;
+    overflow:visible !important;
+}
+.book-library-section::before, .book-library-section::after { opacity:.25; }
+.book-library-section > .container,
+.book-library-section .floating-container {
+    width:95% !important; max-width:1240px !important; margin:0 auto !important;
+}
+.book-library-section .floating-container {
+    padding:20px 18px 14px !important; background:#fff !important;
+    border:1px solid #dce9f6 !important; border-radius:17px !important;
+    box-shadow:0 8px 28px rgba(16,57,99,.10) !important;
+}
+.book-library-heading { margin-bottom:14px !important; padding:0 4px 13px !important; }
+.book-library-heading h2 { color:#102f58 !important; font-size:clamp(23px,2.5vw,32px) !important; font-weight:800 !important; }
+.book-library-heading p { color:#51677f !important; font-size:12px !important; }
+.book-library-count { background:linear-gradient(135deg,#092d59,#0d4b83) !important; border-radius:13px !important; padding:10px 17px !important; }
+.book-library-toolbar { display:flex !important; align-items:center !important; flex-wrap:nowrap !important; gap:9px !important; margin-bottom:15px !important; }
+.book-library-filters { display:flex !important; flex-wrap:nowrap !important; gap:6px !important; min-width:0; }
+.book-filter { white-space:nowrap; padding:7px 10px !important; font-size:10px !important; }
+.book-search-wrap { min-width:150px !important; max-width:210px !important; flex:1 0 150px !important; }
+.book-grid {
+    display:grid !important; grid-template-columns:repeat(6,minmax(0,1fr)) !important;
+    gap:8px !important; margin:0 !important; padding:0 !important;
+}
+.book-grid > .book-card { width:auto !important; max-width:none !important; min-width:0 !important; padding:0 !important; margin:0 !important; }
+.book-card > div {
+    height:104px !important; min-width:0; display:grid !important;
+    grid-template-columns:minmax(42px,34%) minmax(0,1fr) !important;
+    grid-template-rows:minmax(0,1fr) auto !important; gap:3px 7px !important;
+    align-items:center !important; padding:7px !important;
+    background:#fff !important; border:1px solid #e1ebf5 !important;
+    border-radius:10px !important; box-shadow:0 3px 9px rgba(16,55,91,.07) !important;
+}
+.book-card .d-flex.justify-content-center {
+    grid-column:1 !important; grid-row:1 / 3 !important; width:100% !important; height:100% !important;
+    display:flex !important; align-items:center !important; justify-content:center !important; overflow:hidden;
+}
+.book-card .d-flex.justify-content-center a { display:flex !important; width:100%; height:100%; align-items:center; justify-content:center; }
+.book-card img.hover-zoom {
+    width:100% !important; max-width:65px !important; height:88px !important;
+    object-fit:contain !important; display:block;
+}
+.book-card p.text-center {
+    grid-column:2 !important; grid-row:1 !important; align-self:center !important;
+    height:auto !important; margin:0 !important; padding:0 !important;
+    text-align:left !important; color:#142e4e !important; font-size:10px !important;
+    line-height:1.2 !important; font-weight:700 !important; overflow:hidden !important;
+    display:-webkit-box !important; -webkit-line-clamp:4 !important; -webkit-box-orient:vertical !important;
+}
+.book-card .d-flex.gap-4.my-5 {
+    grid-column:2 !important; grid-row:2 !important; margin:0 !important;
+    justify-content:flex-start !important; gap:0 !important;
+}
+.book-card .buyButton {
+    padding:4px 7px !important; border-radius:6px !important; font-size:8px !important;
+    line-height:1.1 !important; white-space:nowrap; background:#ffca35 !important;
+    border:1px solid #efb51c !important; color:#173251 !important; box-shadow:none !important;
+}
+.book-card .amazon-icon { width:9px !important; height:9px !important; margin-left:2px; }
+.book-library-pagination { margin-top:14px !important; }
+.book-page-btn { min-width:34px !important; height:32px !important; }
+.book-page-btn.active { background:#0b3767 !important; }
+
+/* About and research retain all original text but use a compact editorial layout */
+.front-product { background:#edf7ff !important; padding:16px 0 0 !important; }
+.front-product > .container-fluid { padding:0 3% !important; }
+.front-product > .container-fluid > div:first-child {
+    padding:16px 0 !important; background:#eaf5ff !important;
+}
+.front-product > .container-fluid > div:first-child > .container {
+    max-width:1180px !important; margin:0 auto !important; padding:18px 24px !important;
+    background:#fff !important; border-radius:13px !important;
+    box-shadow:0 5px 20px rgba(18,57,94,.07);
+}
+.front-product h5 { color:#ff9d16 !important; font-weight:800; margin:0 0 10px !important; }
+.front-product p { color:#53677e; font-size:12px; line-height:1.55; }
+.front-product > .container-fluid > .container.my-5 {
+    max-width:1180px !important; margin:14px auto !important; padding:18px 24px !important;
+    background:#fff !important; border-radius:13px !important;
+    box-shadow:0 5px 20px rgba(18,57,94,.06);
+}
+.front-product > .container-fluid > .container.my-5 > h5 { color:#ff9d16 !important; }
+.front-product > .container-fluid > .container.my-5 > h6 { color:#17395f; font-weight:800; margin:14px 0 3px !important; }
+.front-product > .container-fluid > .container.my-5 > p { margin:3px 0 8px !important; }
+
+/* Thank-you image and author signature become one balanced row */
+main > div:has(img[src*="Thankyou.jpg"]),
+main > div:has(img[src*="Krish-Logo-AI.png"]) {
+    display:inline-flex !important; vertical-align:middle !important;
+    width:49.5% !important; min-height:190px; align-items:center !important;
+    justify-content:center !important; margin:0 !important; padding:12px !important;
+    background:#fff !important;
+}
+main > div:has(img[src*="Thankyou.jpg"]) img {
+    width:auto !important; height:165px !important; max-width:100%; object-fit:contain;
+}
+main > div:has(img[src*="Krish-Logo-AI.png"]) img {
+    width:min(90%,420px) !important; height:auto !important; max-height:100px; object-fit:contain;
+}
+main > div:has(img[src*="Krish-Logo-AI.png"]) h5 { font-size:13px; margin-top:5px; }
+
+/* Deep navy footer */
+.site-footer {
+    background:linear-gradient(110deg,#061d42 0%,#082e5d 70%,#071a3b 100%) !important;
+    border-top:4px solid #e9b52d; padding:25px 0 !important;
+}
+.site-footer h5, .site-footer h6 { color:#fff !important; font-weight:700; }
+.site-footer a { color:#dce9f8 !important; }
+.site-footer a:hover { color:#ffca35 !important; }
+
+@media (max-width:1100px) {
+    .book-library-toolbar { flex-wrap:wrap !important; }
+    .book-library-filters { flex-wrap:wrap !important; }
+    .book-grid { grid-template-columns:repeat(6,minmax(0,1fr)) !important; }
+    .book-card > div { grid-template-columns:minmax(36px,32%) minmax(0,1fr) !important; }
+    .book-card p.text-center { font-size:9px !important; }
+}
+@media (max-width:767px) {
+    .book-library-section .floating-container { width:96% !important; padding:14px 10px !important; }
+    .book-library-heading { align-items:flex-start; }
+    .book-library-toolbar { flex-wrap:wrap !important; }
+    .book-library-filters { flex-wrap:wrap !important; }
+    .book-search-wrap { max-width:none !important; min-width:100% !important; }
+    .book-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+    .book-card > div { height:100px !important; grid-template-columns:34% minmax(0,1fr) !important; }
+    .front-product > .container-fluid > div:first-child > .container,
+    .front-product > .container-fluid > .container.my-5 { padding:15px !important; }
+    main > div:has(img[src*="Thankyou.jpg"]),
+    main > div:has(img[src*="Krish-Logo-AI.png"]) { width:100% !important; min-height:0; }
+}
+</style>
+
+
+<style id="homepage-hero-design">
+/* =========================================
+   HOMEPAGE HERO — UNIQUE CLASS NAMES
+========================================= */
+.home-hero {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    min-height: 450px;
+    margin-top: 70px;
+    height: 450px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 52% 100%, rgba(255,202,59,.28), transparent 25%),
+        linear-gradient(108deg, #061d42 0%, #082f60 54%, #0b3d73 100%);
+}
+.home-hero::before {
+    content: "";
+    position: absolute;
+    width: 460px;
+    height: 460px;
+    top: -330px;
+    right: 13%;
+    border: 5px solid rgba(255,202,59,.78);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+}
+.home-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(4,22,49,.12), transparent 72%);
+}
+.home-hero__inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 32%) minmax(0, 45%) minmax(0, 23%);
+    align-items: center;
+    width: 100%;
+    max-width: 1450px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 12px 3.5%;
+}
+.home-hero__content {
+    position: relative;
+    z-index: 4;
+    min-width: 0;
+    padding: 12px 16px 12px 0;
+}
+.home-hero__title {
+    margin: 0 0 12px;
+    color: #fff;
+    font-family: Inter, Arial, sans-serif;
+    font-size: clamp(23px, 2.55vw, 38px);
+    font-weight: 800;
+    line-height: 1.14;
+    letter-spacing: -.6px;
+}
+.home-hero__title span { color: #ffca3b; }
+.home-hero__description {
+    margin: 0 0 15px;
+    color: #edf4ff;
+    font-size: clamp(11px, 1.05vw, 14px);
+    line-height: 1.55;
+}
+.home-hero__action {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 14px;
+    border: 1px solid #ffca3b;
+    border-radius: 8px;
+    color: #ffcf45;
+    background: rgba(4,29,62,.48);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background .25s ease, color .25s ease;
+}
+.home-hero__action:hover {
+    color: #082e5d;
+    background: #ffca3b;
+}
+.home-hero__books {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    height: 300px;
+    padding: 0 8px;
+}
+.home-hero__carousel {
+    width: 100%;
+    height: 100%;
+    margin: 0 !important;
+}
+.home-hero__carousel .owl-stage-outer,
+.home-hero__carousel .owl-stage { height: 100%; }
+.home-hero__carousel .owl-item,
+.home-hero__carousel .item,
+.home-hero__carousel .book,
+.home-hero__carousel .book a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+.home-hero__carousel .book a { width: 100%; filter: drop-shadow(0 10px 10px rgba(0,0,0,.42)); }
+/* Keep cover artwork crisp on first paint and during carousel movement */
+.home-hero__carousel .owl-stage {
+    backface-visibility: visible;
+}
+.home-hero__carousel .owl-item {
+    -webkit-font-smoothing: antialiased;
+}
+.home-hero__carousel .book img {
+    display: block;
+    width: auto !important;
+    max-width: 100%;
+    height: 225px;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center;
+    transition: transform .25s ease;
+}
+.home-hero__carousel .book img:hover { transform: translateY(-5px); }
+.home-hero__carousel .owl-dots,
+.home-hero__carousel .owl-nav { display: none !important; }
+
+.home-hero__portrait {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    align-self: stretch;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    overflow: visible;
+}
+.home-hero__portrait img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+}
+
+/* Tablet */
+@media (max-width: 991px) {
+    .home-hero { height: 340px; min-height: 340px; }
+    .home-hero__inner {
+        grid-template-columns: minmax(0, 36%) minmax(0, 42%) minmax(0, 22%);
+        padding: 12px 2%;
+    }
+    .home-hero__title { font-size: 24px; }
+    .home-hero__description { font-size: 12px; }
+    .home-hero__books { height: 270px; }
+    .home-hero__carousel .book img { height: 190px; }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .home-hero { height: 445px; min-height: 445px; }
+    .home-hero__inner {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr);
+        align-items: start;
+        padding: 22px 5% 0;
+    }
+    .home-hero__content {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        padding: 0;
+    }
+    .home-hero__title { max-width: 360px; font-size: 25px; }
+    .home-hero__description { max-width: 350px; font-size: 12px; }
+    .home-hero__action { padding: 8px 10px; font-size: 11px; }
+    .home-hero__books {
+        grid-column: 1;
+        grid-row: 2;
+        align-self: end;
+        height: 175px;
+        padding: 0;
+    }
+    .home-hero__carousel .book img { height: 135px; }
+    .home-hero__portrait {
+        grid-column: 2;
+        grid-row: 2;
+        align-self: end;
+        height: 235px;
+    }
+}
+@media (max-width: 380px) {
+    .home-hero { height: 420px; min-height: 420px; }
+    .home-hero__title { font-size: 22px; }
+    .home-hero__description { font-size: 11px; }
+    .home-hero__books { height: 125px; }
+    .home-hero__portrait { height: 205px; }
+    .home-hero__carousel .book img { height: 86px; }
+}
+</style>
+
 </head>
 
 <body>
@@ -113,141 +656,158 @@
             </div>
         </nav>
 
-        <section class="banner-section d-flex align-items-center">
-            <div class="container ">
-                <div class="row">
-                    <div class="col-lg-12">
-                        <div class="row">
-                            <div class="col-lg-6 align-self-center">
-                                <div>
-                                    <h2 class="author-name"
-                                        style="font-family: 'Century Gothic', sans-serif; font-weight: bold;">
-                                        A. Radhakrishnan Perumal
-                                    </h2>
+        
 
-                                    <p style="color: #506989; font-family: 'Century Gothic', sans-serif;">
-                                        Award-Winning AI Scientist. IEEE Senior Member. Inventor. Author.
-                                        Cybersecurity Expert. Principal Architect.
-                                    </p>
+<section class="home-hero" aria-label="Author introduction">
+    <div class="home-hero__inner">
 
-                                    <p><a href="Research.html">View My Research & Publications<i
-                                                class="fa-solid fa-arrow-right"></i></a></p>
-                                </div>
-                                <div class="container my-5">
-                                    <div class="owl-carousel owl-theme">
-                                         <div class="item">
-                                            <div class="book">
-                                                <a href="Book05.html#book-details026"><img src="images/book26.png"
-                                                        alt="Book 1"></a>
-                                            </div>
-                                        </div>
-                                        <div class="item">
-                                            <div class="book">
-                                                <a href="Book05.html#book-details020"><img src="images/Book22.png"
-                                                        alt="Book 1"></a>
-                                            </div>
-                                        </div>
-                                        <div class="item">
-                                            <div class="book">
-                                                <a href="Book05.html#book-details021"><img src="images/Book23.png"
-                                                        alt="Book 1"></a>
-                                            </div>
-                                        </div>
-                                        <div class="item">
-                                            <div class="book">
-                                                <a href="Book05.html#book-details022"><img src="images/Book24.png"
-                                                        alt="Book 1"></a>
-                                            </div>
-                                        </div>
-                                        <div class="item">
-                                            <div class="book">
-                                                <a href="Book05.html#book-details023"><img src="images/Book25.png"
-                                                        alt="Book 1"></a>
-                                            </div>
-                                        </div>
-                                        <div class="item">
-                                            <div class="book">
-                                                <a href="Book.html#book-details01"><img src="images/Books01.png"
-                                                        alt="Book 1"></a>
-                                            </div>
-                                        </div>
-                                        <div class="item">
-                                            <div class="book">
-                                                <a href="Book04.html#book-details017"><img src="images/Books18.png"
-                                                        alt="Book 2"></a>
-                                            </div>
-                                        </div>
-                                        <div class="item">
-                                            <div class="book">
-                                                <a href="Book.html#book-details19"><img src="images/Book20.png"
-                                                        alt="Book 2"></a>
-                                            </div>
-                                        </div>
-                                        <div class="item">
-                                            <div class="book">
-                                                <a href="Book.html#book-details02"><img src="images/Book21.png"
-                                                        alt="Book 2"></a>
-                                            </div>
-                                        </div>
-                                        <div class="item">
-                                            <div class="book">
-                                                <a href="Book04.html#book-details014"><img src="images/Books20.png"
-                                                        alt="Book 2"></a>
-                                            </div>
-                                        </div>
-                                        <div class="item">
-                                            <div class="book">
-                                                <a href="Book.html#book-details03"><img src="images/Books02.png"
-                                                        alt="Book 2"></a>
-                                            </div>
-                                        </div>
-                                        <div class="item">
-                                            <div class="book">
-                                                <a href="Book03.html#book-details11"><img src="images/Books11.png"
-                                                        alt="Book 3"></a>
-                                            </div>
-                                        </div>
-                                        <div class="item">
-                                            <div class="book">
-                                                <a href="Book01.html#book-details04"><img src="images/Books04.png"
-                                                        alt="Book 4"></a>
-                                            </div>
-                                        </div>
-                                        <div class="item">
-                                            <div class="book">
-                                                <a href="Book01.html#book-details05"><img src="images/Books05.png"
-                                                        alt="Book 5"></a>
-                                            </div>
-                                        </div>
-                                        <div class="item">
-                                            <div class="book">
-                                                <a href="Book.html#book-details06"><img src="images/Books06.png"
-                                                        alt="Book 6"></a>
-                                            </div>
-                                        </div>
+        <div class="home-hero__content">
+            <h1 class="home-hero__title">
+                A. Radhakrishnan <span>Perumal</span>
+            </h1>
+            <p class="home-hero__description">
+                Award-Winning AI Scientist. IEEE Senior Member. Inventor. Author.
+                Cybersecurity Expert. Principal Architect.
+            </p>
+            <a class="home-hero__action" href="Research.html">
+                View My Research &amp; Publications
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+        </div>
 
-                                        <div class="item">
-                                            <div class="book">
-                                                <a href="Book04.html#book-details016"><img src="images/Books17.png"
-                                                        alt="Book 8"></a>
-                                            </div>
-                                        </div>
-                                        <div class="item">
-                                            <div class="book">
-                                                <a href="Book04.html#book-details015"><img src="images/Books16.png"
-                                                        alt="Book 9"></a>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                </div>
-
-                            </div>
+        <div class="home-hero__books">
+            <div class="owl-carousel owl-theme home-hero__carousel">
+                    <div class="item">
+                        <div class="book">
+                            <a href="Book05.html#book-details026">
+                                <img src="images/book26.png" alt="Book cover" loading="eager" decoding="sync" fetchpriority="high">
+                            </a>
                         </div>
                     </div>
-                </div>
+                    <div class="item">
+                        <div class="book">
+                            <a href="Book05.html#book-details020">
+                                <img src="images/Book22.png" alt="Book cover" loading="eager" decoding="sync" fetchpriority="high">
+                            </a>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="book">
+                            <a href="Book05.html#book-details021">
+                                <img src="images/Book23.png" alt="Book cover" loading="eager" decoding="sync" fetchpriority="high">
+                            </a>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="book">
+                            <a href="Book05.html#book-details022">
+                                <img src="images/Book24.png" alt="Book cover" loading="eager" decoding="sync" fetchpriority="high">
+                            </a>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="book">
+                            <a href="Book05.html#book-details023">
+                                <img src="images/Book25.png" alt="Book cover" loading="eager" decoding="sync" fetchpriority="high">
+                            </a>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="book">
+                            <a href="Book.html#book-details01">
+                                <img src="images/Books01.png" alt="Book cover" loading="eager" decoding="sync" fetchpriority="high">
+                            </a>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="book">
+                            <a href="Book04.html#book-details017">
+                                <img src="images/Books18.png" alt="Book cover" loading="eager" decoding="sync" fetchpriority="high">
+                            </a>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="book">
+                            <a href="Book.html#book-details19">
+                                <img src="images/Book20.png" alt="Book cover" loading="eager" decoding="sync" fetchpriority="high">
+                            </a>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="book">
+                            <a href="Book.html#book-details02">
+                                <img src="images/Book21.png" alt="Book cover" loading="eager" decoding="sync" fetchpriority="high">
+                            </a>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="book">
+                            <a href="Book04.html#book-details014">
+                                <img src="images/Books20.png" alt="Book cover" loading="eager" decoding="sync" fetchpriority="high">
+                            </a>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="book">
+                            <a href="Book.html#book-details03">
+                                <img src="images/Books02.png" alt="Book cover" loading="eager" decoding="sync" fetchpriority="high">
+                            </a>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="book">
+                            <a href="Book03.html#book-details11">
+                                <img src="images/Books11.png" alt="Book cover" loading="eager" decoding="sync" fetchpriority="high">
+                            </a>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="book">
+                            <a href="Book01.html#book-details04">
+                                <img src="images/Books04.png" alt="Book cover" loading="eager" decoding="sync" fetchpriority="high">
+                            </a>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="book">
+                            <a href="Book01.html#book-details05">
+                                <img src="images/Books05.png" alt="Book cover" loading="eager" decoding="sync" fetchpriority="high">
+                            </a>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="book">
+                            <a href="Book.html#book-details06">
+                                <img src="images/Books06.png" alt="Book cover" loading="eager" decoding="sync" fetchpriority="high">
+                            </a>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="book">
+                            <a href="Book04.html#book-details016">
+                                <img src="images/Books17.png" alt="Book cover" loading="eager" decoding="sync" fetchpriority="high">
+                            </a>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="book">
+                            <a href="Book04.html#book-details015">
+                                <img src="images/Books16.png" alt="Book cover" loading="eager" decoding="sync" fetchpriority="high">
+                            </a>
+                        </div>
+                    </div>
             </div>
-        </section>
+        </div>
+
+        <div class="home-hero__portrait">
+            <img src="/images/Radhakrishnan.webp"
+                 alt="A. Radhakrishnan Perumal"
+                 loading="eager">
+        </div>
+
+    </div>
+</section>
+
         <div class="my-4">
             <div class="icon-grid">
 
@@ -327,14 +887,37 @@
             </div>
         </div>
         </section>
-        <section class="about section-padding container-fluid">
+        <section class="book-library-section section-padding container-fluid" id="books">
             <video src="images/slideshow/AboutBanner.mp4" autoplay loop muted playsinline
                 style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1;">
             </video>
             <div class="container pb-5 my-5 floating-container"
                 style="background-color: #fff;border: 2px solid #bfbfbf;border-radius:10px;">
-                <div class="row pt-5">
-                     <div class="col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
+
+                <div class="book-library-heading">
+                    <div>
+                        <h2><i class="fa-solid fa-book-open me-2"></i>My Books Collection</h2>
+                        <p>Explore my books on AI, Cloud, Architecture, and Emerging Technologies</p>
+                    </div>
+                    <div class="book-library-count"><strong id="bookTotalCount">25 Books</strong><span>and Growing</span></div>
+                </div>
+                <div class="book-library-toolbar">
+                    <div class="book-library-filters" role="group" aria-label="Filter books">
+                        <button type="button" class="book-filter active" data-book-filter="all">All Books</button>
+                        <button type="button" class="book-filter" data-book-filter="ai">AI &amp; Machine Learning</button>
+                        <button type="button" class="book-filter" data-book-filter="cloud">Cloud &amp; Architecture</button>
+                        <button type="button" class="book-filter" data-book-filter="programming">Programming</button>
+                        <button type="button" class="book-filter" data-book-filter="systems">Systems &amp; Engineering</button>
+                        <button type="button" class="book-filter" data-book-filter="fiction">Fiction</button>
+                    </div>
+                    <div class="book-search-wrap">
+                        <input type="search" id="bookSearchInput" placeholder="Search books by title..." aria-label="Search books by title">
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                    </div>
+                </div>
+
+                <div class="row pt-5 book-grid">
+                     <div class="book-card col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
                         <div>
 
                             <div class="d-flex justify-content-center">
@@ -357,7 +940,7 @@
                             </div>
                         </div>
                     </div>     
-                    <div class="col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
+                    <div class="book-card col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
                         <div>
 
                             <div class="d-flex justify-content-center">
@@ -381,7 +964,7 @@
                             </div>
                         </div>
                     </div>                    
-                    <div class="col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
+                    <div class="book-card col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
                         <div>
 
                             <div class="d-flex justify-content-center">
@@ -404,7 +987,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
+                    <div class="book-card col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
                         <div>
 
                             <div class="d-flex justify-content-center">
@@ -428,7 +1011,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
+                    <div class="book-card col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
                         <div>
 
                             <div class="d-flex justify-content-center">
@@ -452,7 +1035,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
+                    <div class="book-card col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
                         <div>
 
                             <div class="d-flex justify-content-center">
@@ -475,7 +1058,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
+                    <div class="book-card col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
                         <div>
 
                             <div class="d-flex justify-content-center">
@@ -498,7 +1081,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
+                    <div class="book-card col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
                         <div>
 
                             <div class="d-flex justify-content-center">
@@ -521,7 +1104,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
+                    <div class="book-card col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
                         <div>
 
                             <div class="d-flex justify-content-center">
@@ -544,7 +1127,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
+                    <div class="book-card col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
                         <div>
 
                             <div class="d-flex justify-content-center">
@@ -567,7 +1150,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
+                    <div class="book-card col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
                         <div>
 
                             <div class="d-flex justify-content-center">
@@ -591,7 +1174,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
+                    <div class="book-card col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
                         <div>
 
                             <div class="d-flex justify-content-center">
@@ -615,7 +1198,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
+                    <div class="book-card col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
                         <div>
 
                             <div class="d-flex justify-content-center">
@@ -639,7 +1222,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
+                    <div class="book-card col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
                         <div>
 
                             <div class="d-flex justify-content-center">
@@ -663,7 +1246,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
+                    <div class="book-card col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
                         <div>
 
                             <div class="d-flex justify-content-center">
@@ -686,7 +1269,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
+                    <div class="book-card col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
                         <div>
 
                             <div class="d-flex justify-content-center">
@@ -708,7 +1291,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
+                    <div class="book-card col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
                         <div>
 
                             <div class="d-flex justify-content-center">
@@ -731,7 +1314,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
+                    <div class="book-card col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
                         <div>
 
                             <div class="d-flex justify-content-center">
@@ -755,7 +1338,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
+                    <div class="book-card col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
                         <div>
 
                             <div class="d-flex justify-content-center">
@@ -777,7 +1360,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
+                    <div class="book-card col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
                         <div>
 
                             <div class="d-flex justify-content-center">
@@ -801,7 +1384,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
+                    <div class="book-card col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
                         <div>
 
                             <div class="d-flex justify-content-center">
@@ -824,7 +1407,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
+                    <div class="book-card col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
                         <div>
 
                             <div class="d-flex justify-content-center">
@@ -846,7 +1429,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
+                    <div class="book-card col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
                         <div>
 
                             <div class="d-flex justify-content-center">
@@ -868,7 +1451,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
+                    <div class="book-card col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
                         <div>
 
                             <div class="d-flex justify-content-center">
@@ -891,7 +1474,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
+                    <div class="book-card col-lg-custom-5 col-sm-6 col-12 mt-auto mb-auto">
                         <div>
 
                             <div class="d-flex justify-content-center">
@@ -916,6 +1499,13 @@
                     </div>
 
 
+                </div>
+
+                <div class="book-library-empty" id="bookLibraryEmpty">No books match your search. Try another title or category.</div>
+                <div class="book-library-pagination" id="bookLibraryPagination" aria-label="Book pages">
+                    <button type="button" class="book-page-btn" id="bookPrevPage">« Previous</button>
+                    <span class="book-page-status" id="bookPageStatus">Page 1</span>
+                    <button type="button" class="book-page-btn" id="bookNextPage">Next »</button>
                 </div>
                 <div class="row pt-5">
                 </div>
@@ -1062,34 +1652,180 @@
     <script src="js/jQuery.headroom.js"></script>
     <script src="js/slick.min.js"></script>
     <script src="js/custom.js"></script>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
     <!-- Owl Carousel JS -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
 
     <script>
-        $('.owl-carousel').owlCarousel({
-            loop: true,
-            margin: 20,
-            center: true,
-            nav: false,
-            autoplay: true,
-            autoplayTimeout: 3000,
-            autoplayHoverPause: true,
-            smartSpeed: 1200, // Smoother glide
-            responsive: {
-                0: {
-                    items: 1
-                },
-                768: {
-                    items: 2
-                },
-                1200: {
-                    items: 3
+        $(window).on('load', function () {
+            const $carousel = $('.home-hero__carousel');
+            const coverImages = $carousel.find('img').toArray();
+
+            // Wait until the real cover files are decoded before Owl calculates slide widths.
+            Promise.all(coverImages.map(function (img) {
+                if (img.complete && img.naturalWidth > 0) {
+                    return img.decode ? img.decode().catch(function () {}) : Promise.resolve();
                 }
-            }
+                return new Promise(function (resolve) {
+                    img.addEventListener('load', function () {
+                        (img.decode ? img.decode().catch(function () {}) : Promise.resolve()).then(resolve);
+                    }, { once: true });
+                    img.addEventListener('error', resolve, { once: true });
+                });
+            })).then(function () {
+                $carousel.owlCarousel({
+                    loop: true,
+                    margin: 12,
+                    nav: false,
+                    dots: false,
+                    autoplay: true,
+                    autoplayTimeout: 2800,
+                    autoplaySpeed: 450,
+                    autoplayHoverPause: true,
+                    smartSpeed: 450,
+                    autoRefresh: true,
+                    autoRefreshInterval: 100,
+                    responsive: {
+                        0: { items: 1 },
+                        480: { items: 2 },
+                        768: { items: 2 },
+                        1100: { items: 3 }
+                    }
+                });
+
+                // Recalculate once the browser has painted the decoded covers.
+                requestAnimationFrame(function () {
+                    requestAnimationFrame(function () {
+                        $carousel.trigger('refresh.owl.carousel');
+                    });
+                });
+            });
         });
     </script>
+
+
+<script id="book-library-functionality">
+document.addEventListener('DOMContentLoaded', function () {
+    const grid = document.querySelector('.book-grid');
+    if (!grid) return;
+
+    const cards = Array.from(grid.querySelectorAll('.book-card'));
+    const searchInput = document.getElementById('bookSearchInput');
+    const filterButtons = Array.from(document.querySelectorAll('[data-book-filter]'));
+    const prevButton = document.getElementById('bookPrevPage');
+    const nextButton = document.getElementById('bookNextPage');
+    const pageStatus = document.getElementById('bookPageStatus');
+    const emptyMessage = document.getElementById('bookLibraryEmpty');
+    const pagination = document.getElementById('bookLibraryPagination');
+
+    if (!cards.length || !searchInput || !prevButton || !nextButton ||
+        !pageStatus || !emptyMessage || !pagination || !filterButtons.length) return;
+
+    const pageSize = 30;
+    let activeFilter = 'all';
+    let currentPage = 1;
+
+    function getCardTitle(card) {
+        const titleElement = card.querySelector('p');
+        return (titleElement ? titleElement.textContent : card.textContent)
+            .replace(/\s+/g, ' ')
+            .trim()
+            .toLowerCase();
+    }
+
+    function getCategory(card) {
+        const title = getCardTitle(card);
+
+        // Classify by the actual book title, not the full card's button/metadata text.
+        if (/last human touch|threads of peace|genius family|phantom of shadows|40 and fearless|alien.?s gift|symphony of destiny|shadows of injustice|moonstone|fall of kumari kandam|raising future leaders/.test(title)) {
+            return 'fiction';
+        }
+        if (/llm|artificial intelligence|(^|[^a-z])ai([^a-z]|$)|machine learning|fraud detection|claims processing/.test(title)) {
+            return 'ai';
+        }
+        if (/python|java|node\.js|\.net|programming|full.stack/.test(title)) {
+            return 'programming';
+        }
+        if (/azure|cloud|sitecore|microservices|architecture/.test(title)) {
+            return 'cloud';
+        }
+        if (/insurance|engineering|systems|blockchain|analytics/.test(title)) {
+            return 'systems';
+        }
+        return 'fiction';
+    }
+
+    cards.forEach(function (card) {
+        card.dataset.category = getCategory(card);
+        card.dataset.searchText = getCardTitle(card);
+    });
+
+    function getFilteredCards() {
+        const term = (searchInput.value || '').trim().toLowerCase();
+        return cards.filter(function (card) {
+            const categoryMatch = activeFilter === 'all' || card.dataset.category === activeFilter;
+            const searchMatch = !term || card.dataset.searchText.includes(term);
+            return categoryMatch && searchMatch;
+        });
+    }
+
+    function renderBooks() {
+        const filtered = getFilteredCards();
+        const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+        currentPage = Math.min(currentPage, totalPages);
+        const start = (currentPage - 1) * pageSize;
+        const visible = new Set(filtered.slice(start, start + pageSize));
+
+        cards.forEach(function (card) {
+            card.hidden = !visible.has(card);
+        });
+
+        emptyMessage.style.display = filtered.length ? 'none' : 'block';
+        pagination.style.display = filtered.length > pageSize ? 'flex' : 'none';
+        pageStatus.textContent = 'Page ' + currentPage + ' of ' + totalPages;
+        prevButton.disabled = currentPage === 1;
+        nextButton.disabled = currentPage >= totalPages;
+    }
+
+    filterButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+            activeFilter = button.dataset.bookFilter || 'all';
+            currentPage = 1;
+            filterButtons.forEach(function (item) {
+                item.classList.toggle('active', item === button);
+            });
+            renderBooks();
+        });
+    });
+
+    searchInput.addEventListener('input', function () {
+        currentPage = 1;
+        renderBooks();
+    });
+
+    prevButton.addEventListener('click', function () {
+        if (currentPage > 1) {
+            currentPage--;
+            renderBooks();
+        }
+    });
+
+    nextButton.addEventListener('click', function () {
+        const totalPages = Math.max(1, Math.ceil(getFilteredCards().length / pageSize));
+        if (currentPage < totalPages) {
+            currentPage++;
+            renderBooks();
+        }
+    });
+
+    // Start with every book visible, regardless of the browser's cached tab state.
+    filterButtons.forEach(function (button) {
+        button.classList.toggle('active', button.dataset.bookFilter === 'all');
+    });
+    activeFilter = 'all';
+    renderBooks();
+});
+</script>
 
 </body>
 
