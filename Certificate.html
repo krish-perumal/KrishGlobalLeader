@@ -37,9 +37,725 @@ Tooplate 2127 Little Fashion
 https://www.tooplate.com/view/2127-little-fashion
 
 -->
+    <style id="krish-navy-gold-theme">
+        :root {
+            --krish-navy: #08264b;
+            --krish-deep: #061b36;
+            --krish-blue: #123e70;
+            --krish-gold: #f4c542;
+            --krish-gold-dark: #dcae24;
+            --krish-ink: #172b45;
+            --krish-muted: #627187
+        }
+
+        body.krish-theme-page {
+            color: var(--krish-ink);
+            background: #fff;
+            font-family: Inter, Arial, sans-serif
+        }
+
+        .krish-theme-page main {
+            overflow: hidden
+        }
+
+        .krish-theme-page .navbar {
+            position: relative;
+            z-index: 50;
+            min-height: 76px;
+            padding: 10px 0;
+            background: #fff !important;
+            border-bottom: 1px solid #e5ebf3;
+            box-shadow: 0 5px 20px rgba(7, 31, 61, .06)
+        }
+
+        .krish-theme-page .navbar-brand img {
+            max-height: 58px;
+            width: auto
+        }
+
+        .krish-theme-page .navbar .nav-link {
+            color: #183657 !important;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 13px 11px !important
+        }
+
+        .krish-theme-page .navbar .nav-link:hover,
+        .krish-theme-page .navbar .nav-link.active {
+            color: #b88708 !important
+        }
+
+        .krish-theme-page .navbar .nav-link.active:after {
+            content: "";
+            display: block;
+            height: 2px;
+            margin-top: 5px;
+            background: var(--krish-gold);
+            border-radius: 2px
+        }
+
+        .krish-theme-page .navbar-toggler {
+            border-color: #d8e0eb;
+            box-shadow: none !important
+        }
+
+        .krish-theme-page .slick-slideshow {
+            margin: 0;
+            background: var(--krish-deep)
+        }
+
+        .krish-theme-page .slick-slideshow .slick-custom {
+            position: relative;
+            min-height: 330px;
+            overflow: hidden;
+            background: linear-gradient(115deg, #061b36, #0a315d 62%, #123e70)
+        }
+
+        .krish-theme-page .slick-slideshow .slick-custom>div:first-child {
+            position: relative;
+            min-height: 330px;
+            display: flex;
+            align-items: center;
+            isolation: isolate
+        }
+
+        .krish-theme-page .slick-slideshow video {
+            position: absolute;
+            inset: 0;
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover;
+            opacity: .38;
+            z-index: -2;
+            margin: 0 !important
+        }
+
+        .krish-theme-page .slick-slideshow .slick-custom>div:first-child:before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(90deg, rgba(5, 24, 49, .94), rgba(7, 39, 76, .72) 55%, rgba(8, 38, 75, .28))
+        }
+
+        .krish-theme-page .slick-slideshow marquee {
+            left: 5% !important;
+            top: 50% !important;
+            transform: translateY(-50%) !important;
+            width: 62% !important;
+            height: auto !important;
+            padding: 12px 0
+        }
+
+        .krish-theme-page .slick-slideshow marquee>div {
+            align-items: center
+        }
+
+        .krish-theme-page .slick-slideshow .scrolling-image {
+            width: 112px !important;
+            height: 178px !important;
+            object-fit: contain;
+            filter: drop-shadow(0 12px 14px rgba(0, 0, 0, .38))
+        }
+
+        .krish-theme-page .slick-slideshow .overlay-icon {
+            position: absolute;
+            right: 5%;
+            bottom: 0;
+            z-index: 2;
+            width: min(34vw, 390px) !important;
+            height: min(34vw, 390px) !important;
+            object-fit: contain;
+            object-position: bottom center
+        }
+
+        .krish-theme-page .slick-bottom {
+            display: none
+        }
+
+        .krish-theme-page .icon-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            padding: 17px 12px;
+            background: #fff
+        }
+
+        .krish-theme-page .smallIcon {
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .krish-theme-page .icon-grid img {
+            max-height: 28px;
+            object-fit: contain
+        }
+
+        .krish-theme-page .icon-grid .icon-zoom {
+            transition: transform .2s
+        }
+
+        .krish-theme-page .icon-grid a:hover .icon-zoom {
+            transform: translateY(-3px) scale(1.06)
+        }
+
+        .krish-theme-page main>section[style*="border-top"] {
+            border-top: 5px solid var(--krish-gold) !important;
+            padding-top: 26px;
+            background: linear-gradient(180deg, #f6f8fc 0, #fff 210px)
+        }
+
+        .krish-theme-page [id^="book-details"] {
+            scroll-margin-top: 95px;
+            margin: 0 auto 42px !important;
+            max-width: 1120px;
+            padding: 28px;
+            background: #fff;
+            border: 1px solid #e5ebf3;
+            border-radius: 18px;
+            box-shadow: 0 10px 28px rgba(8, 38, 75, .07)
+        }
+
+        .krish-theme-page [id^="book-details"]>.d-flex {
+            gap: 28px;
+            align-items: flex-start
+        }
+
+        .krish-theme-page .book-image {
+            display: block;
+            width: clamp(190px, 25vw, 265px);
+            max-width: 100%;
+            height: 345px;
+            object-fit: contain;
+            object-position: top center;
+            padding: 8px;
+            background: #f7f9fc;
+            border: 1px solid #edf1f6;
+            border-radius: 10px;
+            box-shadow: 0 8px 22px rgba(8, 38, 75, .12)
+        }
+
+        .krish-theme-page [id^="book-details"] h3 {
+            margin: 0 0 14px;
+            color: var(--krish-navy);
+            font-size: clamp(20px, 2vw, 26px);
+            font-weight: 800;
+            line-height: 1.35
+        }
+
+        .krish-theme-page [id^="book-details"] p {
+            color: #52647a;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 14px
+        }
+
+        .krish-theme-page [id^="book-details"] .d-flex.gap-4 {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px !important;
+            margin: 20px 0 0 !important
+        }
+
+        .krish-theme-page .buyButton {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            min-height: 38px;
+            padding: 9px 15px !important;
+            border: 1px solid var(--krish-gold-dark) !important;
+            border-radius: 8px !important;
+            background: var(--krish-gold) !important;
+            color: #182b43 !important;
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(220, 174, 36, .18);
+            transition: transform .2s, background .2s
+        }
+
+        .krish-theme-page .buyButton:hover {
+            transform: translateY(-2px);
+            background: #ffda65 !important
+        }
+
+        .krish-theme-page .amazon-icon,
+        .krish-theme-page .BarnessIcon,
+        .krish-theme-page .GoogleBooksIcon {
+            width: 17px !important;
+            height: 17px;
+            object-fit: contain
+        }
+
+        .krish-theme-page .pagination {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            margin: 34px auto !important;
+            padding: 14px 18px;
+            width: max-content;
+            max-width: calc(100% - 24px);
+            border: 1px solid #e4eaf2;
+            border-radius: 16px;
+            background: #f7f9fc;
+            box-shadow: 0 8px 24px rgba(8, 38, 75, .07)
+        }
+
+        .krish-theme-page .pagination a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 40px;
+            height: 40px;
+            padding: 0 12px;
+            color: var(--krish-navy) !important;
+            border: 1px solid #dce4ef;
+            border-radius: 10px;
+            background: #fff;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 750;
+            transition: all .2s ease
+        }
+
+        .krish-theme-page .pagination a:first-child,
+        .krish-theme-page .pagination a:last-child {
+            min-width: 42px;
+            font-size: 18px;
+            background: #08264b;
+            color: #fff !important;
+            border-color: #08264b
+        }
+
+        .krish-theme-page .pagination a.active,
+        .krish-theme-page .pagination a[aria-current="page"] {
+            color: #102844 !important;
+            border-color: var(--krish-gold);
+            background: var(--krish-gold);
+            box-shadow: 0 4px 10px rgba(220, 174, 36, .25)
+        }
+
+        .krish-theme-page .pagination a:hover {
+            transform: translateY(-2px);
+            color: #102844 !important;
+            border-color: var(--krish-gold);
+            background: #fff3c4
+        }
+
+        .krish-theme-page .pagination a:first-child:hover,
+        .krish-theme-page .pagination a:last-child:hover {
+            background: #123e70;
+            color: #fff !important
+        }
+
+        @media(max-width:480px) {
+            .krish-theme-page .pagination {
+                gap: 6px;
+                padding: 10px 8px
+            }
+
+            .krish-theme-page .pagination a {
+                min-width: 34px;
+                height: 36px;
+                padding: 0 8px;
+                font-size: 12px
+            }
+        }
+
+        .krish-theme-page main>.my-5 img {
+            max-width: min(440px, 90vw);
+            height: auto !important
+        }
+
+        .krish-theme-page main>.my-5 h5 {
+            color: var(--krish-navy);
+            font-size: 13px;
+            font-weight: 700
+        }
+
+        .krish-theme-page .site-footer {
+            padding: 42px 0 34px;
+            color: #d9e3f0;
+            background: linear-gradient(125deg, #061b36, #0b315b) !important;
+            border-top: 4px solid var(--krish-gold)
+        }
+
+        .krish-theme-page .site-footer h5,
+        .krish-theme-page .site-footer h6 {
+            color: #fff !important;
+            font-weight: 700
+        }
+
+        .krish-theme-page .site-footer .footer-menu-link {
+            color: #c5d2e2 !important
+        }
+
+        .krish-theme-page .site-footer .footer-menu-link:hover {
+            color: var(--krish-gold) !important
+        }
+
+        @media(max-width:767px) {
+            .krish-theme-page .navbar {
+                min-height: 64px
+            }
+
+            .krish-theme-page .navbar-brand img {
+                max-height: 46px
+            }
+
+            .krish-theme-page .navbar-collapse {
+                padding: 10px 15px 14px;
+                background: #fff;
+                border-radius: 0 0 12px 12px;
+                box-shadow: 0 12px 20px rgba(8, 38, 75, .1)
+            }
+
+            .krish-theme-page .slick-slideshow .slick-custom,
+            .krish-theme-page .slick-slideshow .slick-custom>div:first-child {
+                min-height: 230px
+            }
+
+            .krish-theme-page .slick-slideshow marquee {
+                left: 3% !important;
+                width: 75% !important
+            }
+
+            .krish-theme-page .slick-slideshow .scrolling-image {
+                width: 72px !important;
+                height: 118px !important
+            }
+
+            .krish-theme-page .slick-slideshow .overlay-icon {
+                right: 0;
+                width: 43vw !important;
+                height: 43vw !important
+            }
+
+            .krish-theme-page .icon-grid {
+                gap: 12px;
+                padding: 13px 8px
+            }
+
+            .krish-theme-page [id^="book-details"] {
+                margin: 0 12px 22px !important;
+                padding: 17px;
+                border-radius: 14px
+            }
+
+            .krish-theme-page [id^="book-details"]>.d-flex {
+                flex-direction: column !important;
+                gap: 18px
+            }
+
+            .krish-theme-page .book-image {
+                width: 100%;
+                height: 300px;
+                margin: 0 auto
+            }
+
+            .krish-theme-page [id^="book-details"] h3 {
+                font-size: 21px
+            }
+
+            .krish-theme-page [id^="book-details"] p {
+                font-size: 13px
+            }
+
+            .krish-theme-page [id^="book-details"] .d-flex.gap-4 {
+                gap: 8px !important
+            }
+
+            .krish-theme-page .buyButton {
+                padding: 8px 10px !important;
+                font-size: 11px
+            }
+        }
+    </style>
+
+    <style id="krish-certificates-page">
+        .krish-theme-page .certificate-hero {
+            position: relative;
+            isolation: isolate;
+            min-height: 410px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: linear-gradient(110deg, #061b36 0%, #08264b 58%, #123e70 100%);
+        }
+
+        .krish-theme-page .certificate-hero__video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: .18;
+            z-index: -2
+        }
+
+        .krish-theme-page .certificate-hero:after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(6, 27, 54, .96), rgba(8, 38, 75, .82) 58%, rgba(8, 38, 75, .36));
+            z-index: -1
+        }
+
+        .krish-theme-page .certificate-hero__inner {
+            width: min(1240px, 92%);
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            align-items: center;
+            gap: 32px;
+            padding: 54px 0 42px
+        }
+
+        .krish-theme-page .certificate-hero h1 {
+            color: #fff;
+            font-size: clamp(2.4rem, 5vw, 4.6rem);
+            font-weight: 900;
+            line-height: 1.04;
+            letter-spacing: -.04em;
+            margin: 0 0 20px
+        }
+
+        .krish-theme-page .certificate-hero p {
+            color: #d7e2f0;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            max-width: 680px;
+            margin: 0
+        }
+
+        .krish-theme-page .certificate-hero__portrait {
+            width: 100%;
+            max-width: 390px;
+            height: 340px;
+            object-fit: contain;
+            object-position: center bottom;
+            justify-self: center;
+            align-self: end
+        }
+
+        .krish-theme-page .certificate-marquee {
+            background: #fff;
+            border-bottom: 1px solid #e7edf4;
+            padding: 22px 0;
+            overflow: hidden
+        }
+
+        .krish-theme-page .certificate-marquee__track {
+            display: flex;
+            align-items: center;
+            gap: 58px;
+            width: max-content;
+            animation: krish-cert-scroll 34s linear infinite
+        }
+
+        .krish-theme-page .certificate-marquee:hover .certificate-marquee__track {
+            animation-play-state: paused
+        }
+
+        .krish-theme-page .certificate-marquee__group {
+            display: flex;
+            align-items: center;
+            gap: 58px;
+            flex-shrink: 0
+        }
+
+        .krish-theme-page .certificate-marquee img {
+            width: auto;
+            height: 92px;
+            max-width: 180px;
+            object-fit: contain;
+            filter: saturate(.95)
+        }
+
+        @keyframes krish-cert-scroll {
+            to {
+                transform: translateX(-50%)
+            }
+        }
+
+        .krish-theme-page .certificates-section {
+            border-top: 0 !important;
+            background: #f5f8fc;
+            padding: 54px 0 68px
+        }
+
+        .krish-theme-page .certificates-section .section-kicker {
+            color: #b58a16;
+            font-weight: 800;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            font-size: .78rem
+        }
+
+        .krish-theme-page .certificates-section h2 {
+            color: var(--krish-navy);
+            font-size: clamp(2rem, 3vw, 2.8rem);
+            font-weight: 850;
+            margin: 8px 0 12px
+        }
+
+        .krish-theme-page .certificates-section .row.text-center {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+            margin: 28px 0 0
+        }
+
+        .krish-theme-page .certificates-section .row.text-center>[class*="col-"] {
+            width: auto;
+            max-width: none;
+            flex: none;
+            background: #fff;
+            border: 1px solid #e5ebf3;
+            border-radius: 16px;
+            padding: 28px 24px 26px;
+            box-shadow: 0 10px 28px rgba(8, 38, 75, .07);
+            transition: transform .25s ease, box-shadow .25s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center
+        }
+
+        .krish-theme-page .certificates-section .row.text-center>[class*="col-"]:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 36px rgba(8, 38, 75, .13)
+        }
+
+        .krish-theme-page .certificates-section .Certificate01Img {
+            width: auto;
+            max-width: 100%;
+            height: 145px;
+            object-fit: contain;
+            margin: 0 auto 18px !important
+        }
+
+        .krish-theme-page .certificates-section .row.text-center p[style*="font-size: 18px"] {
+            color: #b58a16 !important;
+            font-size: .82rem !important;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            margin: 8px 0 !important
+        }
+
+        .krish-theme-page .certificates-section .row.text-center p[style*="font-size: 25px"] {
+            color: var(--krish-navy) !important;
+            font-size: 1.22rem !important;
+            line-height: 1.4;
+            margin: 8px 0 12px !important
+        }
+
+        .krish-theme-page .certificates-section .row.text-center p:not([style*="font-size"]) {
+            color: #627187;
+            line-height: 1.7;
+            font-size: .94rem;
+            margin-bottom: 0
+        }
+
+        .krish-theme-page .certificate-social {
+            padding: 20px 0;
+            background: #fff
+        }
+
+        .krish-theme-page .certificate-social .icon-grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px
+        }
+
+        .krish-theme-page .certificate-social .smallIcon {
+            padding: 9px 12px;
+            border: 1px solid #e8edf4;
+            border-radius: 12px;
+            background: #fff
+        }
+
+        .krish-theme-page .certificate-signoff {
+            padding: 38px 16px;
+            background: #fff;
+            text-align: center
+        }
+
+        .krish-theme-page .certificate-signoff img {
+            max-width: 440px;
+            width: 80%;
+            height: 90px;
+            object-fit: contain
+        }
+
+        .krish-theme-page .certificate-signoff h5 {
+            color: var(--krish-navy);
+            font-weight: 700;
+            margin-top: 12px
+        }
+
+        @media(max-width:767px) {
+            .krish-theme-page .certificate-hero__inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 48px 0 0;
+                gap: 10px
+            }
+
+            .krish-theme-page .certificate-hero p {
+                margin: auto;
+                font-size: 1rem
+            }
+
+            .krish-theme-page .certificate-hero__portrait {
+                height: 240px;
+                max-width: 270px
+            }
+
+            .krish-theme-page .certificate-marquee img {
+                height: 68px;
+                max-width: 135px
+            }
+
+            .krish-theme-page .certificate-marquee__track,
+            .krish-theme-page .certificate-marquee__group {
+                gap: 34px
+            }
+
+            .krish-theme-page .certificates-section .row.text-center {
+                grid-template-columns: 1fr;
+                gap: 18px
+            }
+
+            .krish-theme-page .certificates-section {
+                padding: 38px 0 48px
+            }
+        }
+
+        @media(min-width:768px) and (max-width:991px) {
+            .krish-theme-page .certificates-section .row.text-center {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+        }
+    </style>
+    <style id="krish-active-nav-state">
+        .krish-theme-page .navbar .nav-link:hover,
+        .krish-theme-page .navbar .nav-link.active {
+            background: var(--krish-navy);
+            color: #fff !important;
+            border-radius: 6px;
+        }
+    </style>
+
 </head>
 
-<body>
+<body class="krish-theme-page">
 
     <section class="preloader">
         <div class="spinner">
@@ -111,54 +827,45 @@ https://www.tooplate.com/view/2127-little-fashion
             </div>
         </nav>
 
-        <section class="slick-slideshow">
-            <div class="slick-custom">
-                <div style="position: relative;">
-                    <marquee behavior="scroll" direction="left" scrollamount="10"
-                        style="position: absolute; left: 20%; top: 50%; transform: translateY(-50%); width: 600px; height: auto; z-index: 2; overflow: hidden; white-space: nowrap;">
-                        <div style="display: flex; gap: 30px;">
-
-                            <img class="scrolling-image" src="images/Boosten.png" alt="Book 6"
-                                style="width: 170px; height: 170px;">
-                            <img class="scrolling-image" src="images/Cert04.png" alt="Book 6"
-                                style="width: 150px; height: 150px;">
-                            <img class="scrolling-image" src="images/Cert03.png" alt="Book 6"
-                                style="width: 150px; height: 150px;">
-                            <img class="scrolling-image" src="images/Cert06.png" alt="Book 6"
-                                style="width: 180px; height: 150px;">
-                            <img class="scrolling-image" src="images/Cert02.png" alt="Book 6"
-                                style="width: 150px; height: 150px;">
-                            <img class="scrolling-image" src="images/InfoLogo.png" alt="Book 6"
-                                style="width: 150px; height: 150px;">
-                            <img class="scrolling-image" src="images/Origami.png" alt="Book 6"
-                                style="width: 170px; height: 170px;">
-                            <img class="scrolling-image" src="images/IeeeLogo.png" alt="Book 6"
-                                style="width: 170px; height: 120px;padding-top: 50px;">
-                            <img class="scrolling-image" src="images/LWTLOGO.png" alt="Book 6"
-                                style="width: 170px; height: 130px;">
-                    </marquee>
-                    <video src="images/slideshow/CertificateBanner.mp4"
-                        style="height: 400px; width: 100%; object-fit: cover;" class="img-fluid mx-2" autoplay loop
-                        muted playsinline>
-                    </video>
-
-                    <img src="images/slideshow/ModelImage.png" alt="Radhakrishnan" class="overlay-icon">
-                    <!-- <img src="images/CertificateBanner01.png" alt="Overlay Icon" class="img-fluid mx-2"
-                        style="height: 700px; width: 100%; object-fit: fill;"> -->
+        <section class="certificate-hero">
+            <video class="certificate-hero__video" src="images/slideshow/CertificateBanner.mp4" autoplay loop muted
+                playsinline></video>
+            <div class="certificate-hero__inner">
+                <div>
+                    <h1>Recognized Excellence.<br>Built Through Learning.</h1>
+                    <p>A collection of professional certifications, academic achievements and continued learning across
+                        cloud architecture, cybersecurity, artificial intelligence and technology.</p>
                 </div>
-                <div class="slick-bottom">
-                    <div class="container">
-                        <div class="row">
-                            <!-- <div class="col-lg-6 col-10 ms-3">
-                                <p class="lead mt-lg-3 mb-lg-5" style="color:#fff;font-size:20px;font-weight: 500;background-color: rgba(25, 117, 209); padding: 40px;">
-                                   Recognized Excellence: A Journey of Mastery and Expertise
-                                </p>
-                            </div> -->
-                        </div>
-                    </div>
-                </div>
+                <img src="images/slideshow/ModelImage.png" alt="Radhakrishnan" class="certificate-hero__portrait">
+            </div>
         </section>
-        <section>
+        <section class="certificate-marquee" aria-label="Certificate and organization logos">
+            <div class="certificate-marquee__track">
+                <div class="certificate-marquee__group">
+                    <img src="images/Boosten.png" alt="Boston Imperial University">
+                    <img src="images/Cert04.png" alt="Microsoft Azure Solution Architect">
+                    <img src="images/Cert03.png" alt="Cyber Security Architect">
+                    <img src="images/Cert06.png" alt="Certification logo">
+                    <img src="images/Cert02.png" alt="Azure Administrator">
+                    <img src="images/InfoLogo.png" alt="Natural Language Processing">
+                    <img src="images/Origami.png" alt="Origami Risk">
+                    <img src="images/IeeeLogo.png" alt="IEEE">
+                    <img src="images/LWTLOGO.png" alt="ICETMDE">
+                </div>
+                <div class="certificate-marquee__group" aria-hidden="true">
+                    <img src="images/Boosten.png" alt="">
+                    <img src="images/Cert04.png" alt="">
+                    <img src="images/Cert03.png" alt="">
+                    <img src="images/Cert06.png" alt="">
+                    <img src="images/Cert02.png" alt="">
+                    <img src="images/InfoLogo.png" alt="">
+                    <img src="images/Origami.png" alt="">
+                    <img src="images/IeeeLogo.png" alt="">
+                    <img src="images/LWTLOGO.png" alt="">
+                </div>
+            </div>
+        </section>
+        <section class="certificate-social">
             <div class="my-4">
                 <div class="icon-grid">
 
@@ -238,11 +945,11 @@ https://www.tooplate.com/view/2127-little-fashion
                 </div>
             </div>
         </section>
-        <section style="border-top: 20px solid #FF8000;">
+        <section class="certificates-section">
             <div class="container  pt-5">
-                <p class="text-center">Achievement Unlocked, Excellence Rewarded!</p>
+                <p class="text-center section-kicker">Professional Development & Recognition</p>
                 <div>
-                    <h4 style="color: #FF8000; " class="text-center p-4"> My Certificates</h4>
+                    <h2 class="text-center">My Certificates</h2>
                 </div>
 
                 <div class="row text-center">
@@ -377,7 +1084,7 @@ https://www.tooplate.com/view/2127-little-fashion
                         <p class="m-3" style="font-size: 25px;color: #000;font-weight: bold;">Certificate of Membership
                         </p>
                         <p>Graduate Student Member in good standing, denoting
-a personal and professional commitment to the advancement of technology....
+                            a personal and professional commitment to the advancement of technology....
                         </p>
 
 
@@ -390,7 +1097,7 @@ a personal and professional commitment to the advancement of technology....
         </section>
 
 
-        <div class="my-5">
+        <div class="certificate-signoff">
             <div class="d-flex justify-content-center">
                 <img src="images/Krish-logo.png" class="img-fluid" alt="" style="height: 100px;width: 500px;">
             </div>

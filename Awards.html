@@ -37,9 +37,848 @@ Tooplate 2127 Little Fashion
 https://www.tooplate.com/view/2127-little-fashion
 
 -->
+    <style id="krish-navy-gold-theme">
+        :root {
+            --krish-navy: #08264b;
+            --krish-deep: #061b36;
+            --krish-blue: #123e70;
+            --krish-gold: #f4c542;
+            --krish-gold-dark: #dcae24;
+            --krish-ink: #172b45;
+            --krish-muted: #627187
+        }
+
+        body.krish-theme-page {
+            color: var(--krish-ink);
+            background: #fff;
+            font-family: Inter, Arial, sans-serif
+        }
+
+        .krish-theme-page main {
+            overflow: hidden
+        }
+
+        .krish-theme-page .navbar {
+            position: relative;
+            z-index: 50;
+            min-height: 76px;
+            padding: 10px 0;
+            background: #fff !important;
+            border-bottom: 1px solid #e5ebf3;
+            box-shadow: 0 5px 20px rgba(7, 31, 61, .06)
+        }
+
+        .krish-theme-page .navbar-brand img {
+            max-height: 58px;
+            width: auto
+        }
+
+        .krish-theme-page .navbar .nav-link {
+            color: #183657 !important;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 13px 11px !important
+        }
+
+        .krish-theme-page .navbar .nav-link:hover,
+        .krish-theme-page .navbar .nav-link.active {
+            color: #b88708 !important
+        }
+
+        .krish-theme-page .navbar .nav-link.active:after {
+            content: "";
+            display: block;
+            height: 2px;
+            margin-top: 5px;
+            background: var(--krish-gold);
+            border-radius: 2px
+        }
+
+        .krish-theme-page .navbar-toggler {
+            border-color: #d8e0eb;
+            box-shadow: none !important
+        }
+
+        .krish-theme-page .slick-slideshow {
+            margin: 0;
+            background: var(--krish-deep)
+        }
+
+        .krish-theme-page .slick-slideshow .slick-custom {
+            position: relative;
+            min-height: 330px;
+            overflow: hidden;
+            background: linear-gradient(115deg, #061b36, #0a315d 62%, #123e70)
+        }
+
+        .krish-theme-page .slick-slideshow .slick-custom>div:first-child {
+            position: relative;
+            min-height: 330px;
+            display: flex;
+            align-items: center;
+            isolation: isolate
+        }
+
+        .krish-theme-page .slick-slideshow video {
+            position: absolute;
+            inset: 0;
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover;
+            opacity: .38;
+            z-index: -2;
+            margin: 0 !important
+        }
+
+        .krish-theme-page .slick-slideshow .slick-custom>div:first-child:before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(90deg, rgba(5, 24, 49, .94), rgba(7, 39, 76, .72) 55%, rgba(8, 38, 75, .28))
+        }
+
+        .krish-theme-page .slick-slideshow marquee {
+            left: 5% !important;
+            top: 50% !important;
+            transform: translateY(-50%) !important;
+            width: 62% !important;
+            height: auto !important;
+            padding: 12px 0
+        }
+
+        .krish-theme-page .slick-slideshow marquee>div {
+            align-items: center
+        }
+
+        .krish-theme-page .slick-slideshow .scrolling-image {
+            width: 112px !important;
+            height: 178px !important;
+            object-fit: contain;
+            filter: drop-shadow(0 12px 14px rgba(0, 0, 0, .38))
+        }
+
+        .krish-theme-page .slick-slideshow .overlay-icon {
+            position: absolute;
+            right: 5%;
+            bottom: 0;
+            z-index: 2;
+            width: min(34vw, 390px) !important;
+            height: min(34vw, 390px) !important;
+            object-fit: contain;
+            object-position: bottom center
+        }
+
+        .krish-theme-page .slick-bottom {
+            display: none
+        }
+
+        .krish-theme-page .icon-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            padding: 17px 12px;
+            background: #fff
+        }
+
+        .krish-theme-page .smallIcon {
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .krish-theme-page .icon-grid img {
+            max-height: 28px;
+            object-fit: contain
+        }
+
+        .krish-theme-page .icon-grid .icon-zoom {
+            transition: transform .2s
+        }
+
+        .krish-theme-page .icon-grid a:hover .icon-zoom {
+            transform: translateY(-3px) scale(1.06)
+        }
+
+        .krish-theme-page main>section[style*="border-top"] {
+            border-top: 5px solid var(--krish-gold) !important;
+            padding-top: 26px;
+            background: linear-gradient(180deg, #f6f8fc 0, #fff 210px)
+        }
+
+        .krish-theme-page [id^="book-details"] {
+            scroll-margin-top: 95px;
+            margin: 0 auto 42px !important;
+            max-width: 1120px;
+            padding: 28px;
+            background: #fff;
+            border: 1px solid #e5ebf3;
+            border-radius: 18px;
+            box-shadow: 0 10px 28px rgba(8, 38, 75, .07)
+        }
+
+        .krish-theme-page [id^="book-details"]>.d-flex {
+            gap: 28px;
+            align-items: flex-start
+        }
+
+        .krish-theme-page .book-image {
+            display: block;
+            width: clamp(190px, 25vw, 265px);
+            max-width: 100%;
+            height: 345px;
+            object-fit: contain;
+            object-position: top center;
+            padding: 8px;
+            background: #f7f9fc;
+            border: 1px solid #edf1f6;
+            border-radius: 10px;
+            box-shadow: 0 8px 22px rgba(8, 38, 75, .12)
+        }
+
+        .krish-theme-page [id^="book-details"] h3 {
+            margin: 0 0 14px;
+            color: var(--krish-navy);
+            font-size: clamp(20px, 2vw, 26px);
+            font-weight: 800;
+            line-height: 1.35
+        }
+
+        .krish-theme-page [id^="book-details"] p {
+            color: #52647a;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 14px
+        }
+
+        .krish-theme-page [id^="book-details"] .d-flex.gap-4 {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px !important;
+            margin: 20px 0 0 !important
+        }
+
+        .krish-theme-page .buyButton {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            min-height: 38px;
+            padding: 9px 15px !important;
+            border: 1px solid var(--krish-gold-dark) !important;
+            border-radius: 8px !important;
+            background: var(--krish-gold) !important;
+            color: #182b43 !important;
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(220, 174, 36, .18);
+            transition: transform .2s, background .2s
+        }
+
+        .krish-theme-page .buyButton:hover {
+            transform: translateY(-2px);
+            background: #ffda65 !important
+        }
+
+        .krish-theme-page .amazon-icon,
+        .krish-theme-page .BarnessIcon,
+        .krish-theme-page .GoogleBooksIcon {
+            width: 17px !important;
+            height: 17px;
+            object-fit: contain
+        }
+
+        .krish-theme-page .pagination {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            margin: 34px auto !important;
+            padding: 14px 18px;
+            width: max-content;
+            max-width: calc(100% - 24px);
+            border: 1px solid #e4eaf2;
+            border-radius: 16px;
+            background: #f7f9fc;
+            box-shadow: 0 8px 24px rgba(8, 38, 75, .07)
+        }
+
+        .krish-theme-page .pagination a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 40px;
+            height: 40px;
+            padding: 0 12px;
+            color: var(--krish-navy) !important;
+            border: 1px solid #dce4ef;
+            border-radius: 10px;
+            background: #fff;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 750;
+            transition: all .2s ease
+        }
+
+        .krish-theme-page .pagination a:first-child,
+        .krish-theme-page .pagination a:last-child {
+            min-width: 42px;
+            font-size: 18px;
+            background: #08264b;
+            color: #fff !important;
+            border-color: #08264b
+        }
+
+        .krish-theme-page .pagination a.active,
+        .krish-theme-page .pagination a[aria-current="page"] {
+            color: #102844 !important;
+            border-color: var(--krish-gold);
+            background: var(--krish-gold);
+            box-shadow: 0 4px 10px rgba(220, 174, 36, .25)
+        }
+
+        .krish-theme-page .pagination a:hover {
+            transform: translateY(-2px);
+            color: #102844 !important;
+            border-color: var(--krish-gold);
+            background: #fff3c4
+        }
+
+        .krish-theme-page .pagination a:first-child:hover,
+        .krish-theme-page .pagination a:last-child:hover {
+            background: #123e70;
+            color: #fff !important
+        }
+
+        @media(max-width:480px) {
+            .krish-theme-page .pagination {
+                gap: 6px;
+                padding: 10px 8px
+            }
+
+            .krish-theme-page .pagination a {
+                min-width: 34px;
+                height: 36px;
+                padding: 0 8px;
+                font-size: 12px
+            }
+        }
+
+        .krish-theme-page main>.my-5 img {
+            max-width: min(440px, 90vw);
+            height: auto !important
+        }
+
+        .krish-theme-page main>.my-5 h5 {
+            color: var(--krish-navy);
+            font-size: 13px;
+            font-weight: 700
+        }
+
+        .krish-theme-page .site-footer {
+            padding: 42px 0 34px;
+            color: #d9e3f0;
+            background: linear-gradient(125deg, #061b36, #0b315b) !important;
+            border-top: 4px solid var(--krish-gold)
+        }
+
+        .krish-theme-page .site-footer h5,
+        .krish-theme-page .site-footer h6 {
+            color: #fff !important;
+            font-weight: 700
+        }
+
+        .krish-theme-page .site-footer .footer-menu-link {
+            color: #c5d2e2 !important
+        }
+
+        .krish-theme-page .site-footer .footer-menu-link:hover {
+            color: var(--krish-gold) !important
+        }
+
+        @media(max-width:767px) {
+            .krish-theme-page .navbar {
+                min-height: 64px
+            }
+
+            .krish-theme-page .navbar-brand img {
+                max-height: 46px
+            }
+
+            .krish-theme-page .navbar-collapse {
+                padding: 10px 15px 14px;
+                background: #fff;
+                border-radius: 0 0 12px 12px;
+                box-shadow: 0 12px 20px rgba(8, 38, 75, .1)
+            }
+
+            .krish-theme-page .slick-slideshow .slick-custom,
+            .krish-theme-page .slick-slideshow .slick-custom>div:first-child {
+                min-height: 230px
+            }
+
+            .krish-theme-page .slick-slideshow marquee {
+                left: 3% !important;
+                width: 75% !important
+            }
+
+            .krish-theme-page .slick-slideshow .scrolling-image {
+                width: 72px !important;
+                height: 118px !important
+            }
+
+            .krish-theme-page .slick-slideshow .overlay-icon {
+                right: 0;
+                width: 43vw !important;
+                height: 43vw !important
+            }
+
+            .krish-theme-page .icon-grid {
+                gap: 12px;
+                padding: 13px 8px
+            }
+
+            .krish-theme-page [id^="book-details"] {
+                margin: 0 12px 22px !important;
+                padding: 17px;
+                border-radius: 14px
+            }
+
+            .krish-theme-page [id^="book-details"]>.d-flex {
+                flex-direction: column !important;
+                gap: 18px
+            }
+
+            .krish-theme-page .book-image {
+                width: 100%;
+                height: 300px;
+                margin: 0 auto
+            }
+
+            .krish-theme-page [id^="book-details"] h3 {
+                font-size: 21px
+            }
+
+            .krish-theme-page [id^="book-details"] p {
+                font-size: 13px
+            }
+
+            .krish-theme-page [id^="book-details"] .d-flex.gap-4 {
+                gap: 8px !important
+            }
+
+            .krish-theme-page .buyButton {
+                padding: 8px 10px !important;
+                font-size: 11px
+            }
+        }
+    </style>
+
+    <style id="krish-active-nav-state">
+        .krish-theme-page .navbar .nav-link:hover,
+        .krish-theme-page .navbar .nav-link.active {
+            background: var(--krish-navy);
+            color: #fff !important;
+            border-radius: 6px;
+        }
+
+        .krish-theme-page .navbar .nav-link.active:after {
+            display: none !important;
+        }
+    </style>
+
+
+    <style id="krish-awards-page-redesign">
+        .krish-theme-page .awards-hero {
+            position: relative;
+            min-height: 430px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: linear-gradient(115deg, #061b36, #0b315b 60%, #174b7d);
+            isolation: isolate
+        }
+
+        .krish-theme-page .awards-hero video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: .22;
+            z-index: -2
+        }
+
+        .krish-theme-page .awards-hero:before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(4, 20, 41, .96), rgba(6, 33, 65, .82) 55%, rgba(8, 38, 75, .36));
+            z-index: -1
+        }
+
+        .krish-theme-page .awards-hero-inner {
+            width: min(1160px, 92%);
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            align-items: center;
+            gap: 28px;
+            padding: 58px 0
+        }
+
+        .krish-theme-page .awards-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--krish-gold);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase
+        }
+
+        .krish-theme-page .awards-eyebrow:before {
+            content: "";
+            width: 28px;
+            height: 2px;
+            background: var(--krish-gold)
+        }
+
+        .krish-theme-page .awards-hero h1 {
+            margin: 18px 0 14px;
+            color: #fff;
+            font-size: clamp(36px, 5vw, 62px);
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -1.5px
+        }
+
+        .krish-theme-page .awards-hero p {
+            max-width: 590px;
+            color: #d7e2f0;
+            font-size: 16px;
+            line-height: 1.8;
+            margin: 0
+        }
+
+        .krish-theme-page .awards-hero-portrait {
+            height: 330px;
+            width: 100%;
+            object-fit: contain;
+            object-position: center bottom;
+            filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .3))
+        }
+
+        .krish-theme-page .awards-ribbon {
+            background: #fff;
+            border-bottom: 1px solid #e7edf4;
+            padding: 20px 0
+        }
+
+        .krish-theme-page .awards-ribbon .marquee-container {
+            overflow: hidden
+        }
+
+        .krish-theme-page .awards-ribbon .marquee-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 38px;
+            flex-wrap: wrap
+        }
+
+        .krish-theme-page .awards-ribbon img {
+            height: 58px;
+            max-width: 150px;
+            object-fit: contain;
+            filter: grayscale(15%);
+            transition: transform .2s
+        }
+
+        .krish-theme-page .awards-ribbon img:hover {
+            transform: translateY(-4px)
+        }
+
+        .krish-theme-page .icon-grid {
+            gap: 20px;
+            padding: 18px 12px;
+            border-bottom: 1px solid #e8edf4
+        }
+
+        .krish-theme-page .awards-section {
+            padding: 58px 0 72px !important;
+            background: linear-gradient(180deg, #f5f8fc 0, #fff 260px) !important;
+            border-top: 4px solid var(--krish-gold) !important
+        }
+
+        .krish-theme-page .awards-section .awards-heading {
+            text-align: center;
+            margin: 0 auto 38px;
+            max-width: 700px
+        }
+
+        .krish-theme-page .awards-section .awards-heading .eyebrow {
+            color: #b88708;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase
+        }
+
+        .krish-theme-page .awards-section .awards-heading h2 {
+            margin: 10px 0 12px;
+            color: var(--krish-navy);
+            font-size: clamp(30px, 4vw, 42px);
+            font-weight: 850
+        }
+
+        .krish-theme-page .awards-section .awards-heading p {
+            color: var(--krish-muted);
+            font-size: 15px;
+            line-height: 1.8
+        }
+
+        .krish-theme-page .awards-section .Award-col {
+            margin-bottom: 26px;
+            display: flex
+        }
+
+        .krish-theme-page .awards-section .Award-col>a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            padding: 25px 22px 27px;
+            background: #fff;
+            border: 1px solid #e3eaf3;
+            border-radius: 17px;
+            box-shadow: 0 8px 26px rgba(8, 38, 75, .055);
+            text-decoration: none;
+            transition: transform .25s, box-shadow .25s, border-color .25s
+        }
+
+        .krish-theme-page .awards-section .Award-col>a:hover {
+            transform: translateY(-7px);
+            border-color: #e8c34f;
+            box-shadow: 0 17px 34px rgba(8, 38, 75, .12)
+        }
+
+        .krish-theme-page .awards-section .Award-col>a>div:first-child {
+            width: 100%;
+            height: 142px !important;
+            min-height: 142px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px
+        }
+
+        .krish-theme-page .awards-section .Award-col .Awards01Img {
+            max-width: 90% !important;
+            max-height: 112px !important;
+            width: auto !important;
+            height: auto !important;
+            object-fit: contain
+        }
+
+        .krish-theme-page .awards-section .Award-col p:first-of-type {
+            color: var(--krish-navy) !important;
+            font-size: 19px !important;
+            line-height: 1.4;
+            font-weight: 800 !important;
+            margin: 0 0 12px !important
+        }
+
+        .krish-theme-page .awards-section .Award-col p:last-child {
+            color: #65758a;
+            font-size: 13px;
+            line-height: 1.8;
+            margin: 0 !important
+        }
+
+        .krish-theme-page .awards-signoff {
+            padding: 42px 15px 48px !important;
+            margin: 0 !important;
+            background: #fff
+        }
+
+        .krish-theme-page .awards-signoff img {
+            width: min(380px, 80vw) !important
+        }
+
+        .krish-theme-page .awards-signoff h5 {
+            margin-top: 12px;
+            color: var(--krish-muted) !important;
+            letter-spacing: .4px
+        }
+
+        /* Awards marquee: keep the ribbon in normal document flow so it cannot overlap the hero */
+        .krish-theme-page .awards-ribbon {
+            display: flex !important;
+            position: relative !important;
+            width: 100% !important;
+            min-height: 126px !important;
+            height: 126px !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: hidden !important;
+            visibility: visible !important;
+            background: #fff !important;
+            border-bottom: 1px solid #e7edf4;
+            justify-content: center;
+        }
+
+        .krish-theme-page .awards-ribbon .marquee-container {
+            display: block !important;
+            position: relative !important;
+            inset: auto !important;
+            left: auto !important;
+            top: auto !important;
+            transform: none !important;
+            width: 80% !important;
+            max-width: none !important;
+            height: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: hidden !important;
+            white-space: nowrap !important;
+            background: transparent !important;
+            visibility: visible !important
+        }
+
+        .krish-theme-page .awards-ribbon .marquee-track {
+            display: flex !important;
+            align-items: center !important;
+            height: 100% !important;
+            width: max-content !important;
+            min-width: max-content !important;
+            animation: krishAwardsMarquee 24s linear infinite !important;
+            will-change: transform
+        }
+
+        .krish-theme-page .awards-ribbon .marquee-content {
+            display: flex !important;
+            flex: 0 0 auto !important;
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+            justify-content: flex-start !important;
+            gap: 58px !important;
+            width: auto !important;
+            min-width: 0 !important;
+            height: 100% !important;
+            margin: 0 !important;
+            padding: 0 29px !important;
+            white-space: nowrap !important
+        }
+
+        .krish-theme-page .awards-ribbon .marquee-content img {
+            display: block !important;
+            flex: 0 0 auto !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            height: 72px !important;
+            width: auto !important;
+            max-width: 180px !important;
+            object-fit: contain !important
+        }
+
+        .krish-theme-page .awards-ribbon:hover .marquee-track {
+            animation-play-state: paused
+        }
+
+        @keyframes krishAwardsMarquee {
+            from {
+                transform: translateX(0)
+            }
+
+            to {
+                transform: translateX(-50%)
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            .krish-theme-page .awards-ribbon .marquee-track {
+                animation: none !important
+            }
+        }
+
+        @media(max-width:767px) {
+            .krish-theme-page .awards-hero {
+                min-height: 0
+            }
+
+            .krish-theme-page .awards-hero-inner {
+                grid-template-columns: 1fr;
+                gap: 5px;
+                text-align: center;
+                padding: 45px 0 0
+            }
+
+            .krish-theme-page .awards-eyebrow {
+                justify-content: center
+            }
+
+            .krish-theme-page .awards-hero h1 {
+                font-size: 40px
+            }
+
+            .krish-theme-page .awards-hero p {
+                font-size: 14px;
+                margin: auto
+            }
+
+            .krish-theme-page .awards-hero-portrait {
+                height: 240px;
+                max-width: 300px;
+                margin: auto
+            }
+
+            .krish-theme-page .awards-ribbon {
+                height: 112px !important;
+                min-height: 112px !important
+            }
+
+            .krish-theme-page .awards-ribbon .marquee-container {
+                position: relative !important;
+                inset: auto !important;
+                width: 100% !important;
+                max-width: none !important;
+                height: 100% !important;
+                transform: none !important
+            }
+
+            .krish-theme-page .awards-ribbon .marquee-content {
+                gap: 20px !important;
+                padding: 0 12px !important
+            }
+
+            .krish-theme-page .awards-ribbon .marquee-content img {
+                height: 48px !important;
+                max-width: 115px !important
+            }
+
+            .krish-theme-page .awards-section {
+                padding: 40px 0 48px !important
+            }
+
+            .krish-theme-page .awards-section .Award-col {
+                margin-bottom: 16px
+            }
+
+            .krish-theme-page .awards-section .Award-col>a {
+                padding: 20px 17px
+            }
+        }
+    </style>
+
 </head>
 
-<body>
+<body class="krish-theme-page">
 
     <section class="preloader">
         <div class="spinner">
@@ -78,7 +917,7 @@ https://www.tooplate.com/view/2127-little-fashion
                             <a class="nav-link" href="Research.html">Research/Patent</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link active" href="Awards.html">Awards</a>
+                            <a class="nav-link active" href="Awards.html" aria-current="page">Awards</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="Certificate.html">Certificates</a>
@@ -112,45 +951,35 @@ https://www.tooplate.com/view/2127-little-fashion
             </div>
         </nav>
 
-        <section class="slick-slideshow">
-            <div class="slick-custom">
-                <div style="position: relative;">
-                    <!-- Marquee Section -->
-                    <div class="marquee-container">
-                        <div class="marquee-content">
-                            <img src="images/NobelAwards.jpg" alt="Award 1">
-                            <img src="images/ASIA.png" alt="Award 2">
-                            <img src="images/ISSN logo.png" alt="Award 3">
-                            <img src="images/GECLAward.png" alt="Award 4">
-                            <!-- Duplicate Set for Seamless Scrolling -->
-                            <img src="images/NobelAwards.jpg" alt="Award 1">
-                            <img src="images/ASIA.png" alt="Award 2">
-                            <img src="images/ISSN logo.png" alt="Award 3">
-                            <img src="images/GECLAward.png" alt="Award 4">
-                        </div>
-                    </div>
-
-                    <!-- Video Section -->
-                    <video src="images/slideshow/AwardsBanner.mp4" autoplay loop muted playsinline></video>
-
-                    <!-- Overlay Image -->
-                    <img src="images/Krish2.png" alt="Radhakrishnan" class="overlay-icon"
-                        style="height: 500px; width: 500px;">
+        <section class="awards-hero">
+            <video src="images/slideshow/AwardsBanner.mp4" autoplay loop muted playsinline aria-hidden="true"></video>
+            <div class="awards-hero-inner">
+                <div class="awards-hero-copy">
+                    <span class="awards-eyebrow">Recognition &amp; Distinction</span>
+                    <h1>Honouring Excellence.<br>Celebrating Impact.</h1>
+                    <p>A collection of recognitions celebrating contributions to artificial intelligence, research,
+                        technology, education and leadership.</p>
                 </div>
-
-                <div class="slick-bottom">
-                    <div class="container">
-                        <div class="row">
-                            <!--
-                            <div class="col-lg-6 col-10 ms-3">
-                                <p class="lead mt-lg-3 mb-lg-5" style="color:#fff;font-size:20px;font-weight: 500;background-color: rgba(25, 117, 209); padding: 40px;">
-                                    Honoring Achievements: A Legacy of Distinction
-                                </p>
-                            </div>
-                            -->
-                        </div>
+                <img src="images/Krish2.png" alt="Radhakrishnan Arikrishna Perumal" class="awards-hero-portrait">
+            </div>
+        </section>
+        <section class="awards-ribbon" aria-label="Award and recognition logos">
+            <div class="marquee-container">
+                <div class="marquee-track">
+                    <div class="marquee-content">
+                        <img src="images/NobelAwards.jpg" alt="Noble Business Awards">
+                        <img src="images/ASIA.png" alt="Asia Research Awards">
+                        <img src="images/ISSN logo.png" alt="ISSN">
+                        <img src="images/GECLAward.png" alt="Global Education and Corporate Leadership Award">
+                    </div>
+                    <div class="marquee-content" aria-hidden="true">
+                        <img src="images/NobelAwards.jpg" alt="">
+                        <img src="images/ASIA.png" alt="">
+                        <img src="images/ISSN logo.png" alt="">
+                        <img src="images/GECLAward.png" alt="">
                     </div>
                 </div>
+            </div>
         </section>
         <section>
             <div class="my-4">
@@ -232,15 +1061,17 @@ https://www.tooplate.com/view/2127-little-fashion
                 </div>
             </div>
         </section>
-        <section style="border-top: 20px solid #FF8000;">
+        <section class="awards-section">
             <div class="container  pt-2">
 
 
 
 
 
-                <div>
-                    <h4 style="color: #FF8000; " class="text-center p-4"> My Awards</h4>
+                <div class="awards-heading">
+                    <span class="eyebrow">A record of achievement</span>
+                    <h2>My Awards &amp; Recognition</h2>
+                    <p>Recognitions that reflect dedication to innovation, research, technology and leadership.</p>
                 </div>
 
                 <div class="row text-center">
@@ -330,10 +1161,10 @@ https://www.tooplate.com/view/2127-little-fashion
                     <div class="col-lg-4 col-md-6 col-sm-4 Award-col">
                         <a href="">
                             <div style="display:  flex;justify-content: center;align-items: center;">
-                                <img src="images/IEEE.png" alt="Costa Award" class="Awards01Img"
-                                    style="width: 250px;">
+                                <img src="images/IEEE.png" alt="Costa Award" class="Awards01Img" style="width: 250px;">
                             </div>
-                            <p class="m-3" style="font-size: 25px;color: #000;font-weight: bold;">Certificate of Membership</p>
+                            <p class="m-3" style="font-size: 25px;color: #000;font-weight: bold;">Certificate of
+                                Membership</p>
                             <p>Graduate Student Member in good standing, denoting
                                 a personal and professional commitment to the advancement of technology....
                             </p>
@@ -348,7 +1179,7 @@ https://www.tooplate.com/view/2127-little-fashion
         </section>
 
 
-        <div class="my-5">
+        <div class="awards-signoff my-5">
             <div class="d-flex justify-content-center">
                 <img src="images/Krish-logo.png" class="img-fluid" alt="" style="width: 500px;">
             </div>
