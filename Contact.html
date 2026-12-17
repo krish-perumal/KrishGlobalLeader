@@ -37,9 +37,375 @@ Tooplate 2127 Little Fashion
 https://www.tooplate.com/view/2127-little-fashion
 
 -->
+<style id="krish-navy-gold-theme">
+:root{--krish-navy:#08264b;--krish-deep:#061b36;--krish-blue:#123e70;--krish-gold:#f4c542;--krish-gold-dark:#dcae24;--krish-ink:#172b45;--krish-muted:#627187}
+body.krish-theme-page{color:var(--krish-ink);background:#fff;font-family:Inter,Arial,sans-serif}
+.krish-theme-page main{overflow:hidden}
+.krish-theme-page .navbar{position:relative;z-index:50;min-height:76px;padding:10px 0;background:#fff!important;border-bottom:1px solid #e5ebf3;box-shadow:0 5px 20px rgba(7,31,61,.06)}
+.krish-theme-page .navbar-brand img{max-height:58px;width:auto}
+.krish-theme-page .navbar .nav-link{color:#183657!important;font-size:12px;font-weight:600;padding:13px 11px!important}
+.krish-theme-page .navbar .nav-link:hover,.krish-theme-page .navbar .nav-link.active{color:#b88708!important}
+.krish-theme-page .navbar .nav-link.active:after{content:"";display:block;height:2px;margin-top:5px;background:var(--krish-gold);border-radius:2px}
+.krish-theme-page .navbar-toggler{border-color:#d8e0eb;box-shadow:none!important}
+.krish-theme-page .slick-slideshow{margin:0;background:var(--krish-deep)}
+.krish-theme-page .slick-slideshow .slick-custom{position:relative;min-height:330px;overflow:hidden;background:linear-gradient(115deg,#061b36,#0a315d 62%,#123e70)}
+.krish-theme-page .slick-slideshow .slick-custom>div:first-child{position:relative;min-height:330px;display:flex;align-items:center;isolation:isolate}
+.krish-theme-page .slick-slideshow video{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;opacity:.38;z-index:-2;margin:0!important}
+.krish-theme-page .slick-slideshow .slick-custom>div:first-child:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,24,49,.94),rgba(7,39,76,.72) 55%,rgba(8,38,75,.28))}
+.krish-theme-page .slick-slideshow marquee{left:5%!important;top:50%!important;transform:translateY(-50%)!important;width:62%!important;height:auto!important;padding:12px 0}
+.krish-theme-page .slick-slideshow marquee>div{align-items:center}
+.krish-theme-page .slick-slideshow .scrolling-image{width:112px!important;height:178px!important;object-fit:contain;filter:drop-shadow(0 12px 14px rgba(0,0,0,.38))}
+.krish-theme-page .slick-slideshow .overlay-icon{position:absolute;right:5%;bottom:0;z-index:2;width:min(34vw,390px)!important;height:min(34vw,390px)!important;object-fit:contain;object-position:bottom center}
+.krish-theme-page .slick-bottom{display:none}
+.krish-theme-page .icon-grid{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:18px;padding:17px 12px;background:#fff}
+.krish-theme-page .smallIcon{display:flex;align-items:center;justify-content:center}
+.krish-theme-page .icon-grid img{max-height:28px;object-fit:contain}
+.krish-theme-page .icon-grid .icon-zoom{transition:transform .2s}
+.krish-theme-page .icon-grid a:hover .icon-zoom{transform:translateY(-3px) scale(1.06)}
+.krish-theme-page main>section[style*="border-top"]{border-top:5px solid var(--krish-gold)!important;padding-top:26px;background:linear-gradient(180deg,#f6f8fc 0,#fff 210px)}
+.krish-theme-page [id^="book-details"]{scroll-margin-top:95px;margin:0 auto 42px!important;max-width:1120px;padding:28px;background:#fff;border:1px solid #e5ebf3;border-radius:18px;box-shadow:0 10px 28px rgba(8,38,75,.07)}
+.krish-theme-page [id^="book-details"]>.d-flex{gap:28px;align-items:flex-start}
+.krish-theme-page .book-image{display:block;width:clamp(190px,25vw,265px);max-width:100%;height:345px;object-fit:contain;object-position:top center;padding:8px;background:#f7f9fc;border:1px solid #edf1f6;border-radius:10px;box-shadow:0 8px 22px rgba(8,38,75,.12)}
+.krish-theme-page [id^="book-details"] h3{margin:0 0 14px;color:var(--krish-navy);font-size:clamp(20px,2vw,26px);font-weight:800;line-height:1.35}
+.krish-theme-page [id^="book-details"] p{color:#52647a;font-size:14px;line-height:1.8;margin-bottom:14px}
+.krish-theme-page [id^="book-details"] .d-flex.gap-4{display:flex;flex-wrap:wrap;gap:10px!important;margin:20px 0 0!important}
+.krish-theme-page .buyButton{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:9px 15px!important;border:1px solid var(--krish-gold-dark)!important;border-radius:8px!important;background:var(--krish-gold)!important;color:#182b43!important;font-size:12px;font-weight:700;box-shadow:0 4px 10px rgba(220,174,36,.18);transition:transform .2s,background .2s}
+.krish-theme-page .buyButton:hover{transform:translateY(-2px);background:#ffda65!important}
+.krish-theme-page .amazon-icon,.krish-theme-page .BarnessIcon,.krish-theme-page .GoogleBooksIcon{width:17px!important;height:17px;object-fit:contain}
+.krish-theme-page .pagination{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px;margin:34px auto!important;padding:14px 18px;width:max-content;max-width:calc(100% - 24px);border:1px solid #e4eaf2;border-radius:16px;background:#f7f9fc;box-shadow:0 8px 24px rgba(8,38,75,.07)}
+.krish-theme-page .pagination a{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:40px;padding:0 12px;color:var(--krish-navy)!important;border:1px solid #dce4ef;border-radius:10px;background:#fff;text-decoration:none;font-size:13px;font-weight:750;transition:all .2s ease}
+.krish-theme-page .pagination a:first-child,.krish-theme-page .pagination a:last-child{min-width:42px;font-size:18px;background:#08264b;color:#fff!important;border-color:#08264b}
+.krish-theme-page .pagination a.active,.krish-theme-page .pagination a[aria-current="page"]{color:#102844!important;border-color:var(--krish-gold);background:var(--krish-gold);box-shadow:0 4px 10px rgba(220,174,36,.25)}
+.krish-theme-page .pagination a:hover{transform:translateY(-2px);color:#102844!important;border-color:var(--krish-gold);background:#fff3c4}
+.krish-theme-page .pagination a:first-child:hover,.krish-theme-page .pagination a:last-child:hover{background:#123e70;color:#fff!important}
+@media(max-width:480px){.krish-theme-page .pagination{gap:6px;padding:10px 8px}.krish-theme-page .pagination a{min-width:34px;height:36px;padding:0 8px;font-size:12px}}
+.krish-theme-page main>.my-5 img{max-width:min(440px,90vw);height:auto!important}
+.krish-theme-page main>.my-5 h5{color:var(--krish-navy);font-size:13px;font-weight:700}
+.krish-theme-page .site-footer{padding:42px 0 34px;color:#d9e3f0;background:linear-gradient(125deg,#061b36,#0b315b)!important;border-top:4px solid var(--krish-gold)}
+.krish-theme-page .site-footer h5,.krish-theme-page .site-footer h6{color:#fff!important;font-weight:700}
+.krish-theme-page .site-footer .footer-menu-link{color:#c5d2e2!important}
+.krish-theme-page .site-footer .footer-menu-link:hover{color:var(--krish-gold)!important}
+@media(max-width:767px){
+.krish-theme-page .navbar{min-height:64px}.krish-theme-page .navbar-brand img{max-height:46px}
+.krish-theme-page .navbar-collapse{padding:10px 15px 14px;background:#fff;border-radius:0 0 12px 12px;box-shadow:0 12px 20px rgba(8,38,75,.1)}
+.krish-theme-page .slick-slideshow .slick-custom,.krish-theme-page .slick-slideshow .slick-custom>div:first-child{min-height:230px}
+.krish-theme-page .slick-slideshow marquee{left:3%!important;width:75%!important}
+.krish-theme-page .slick-slideshow .scrolling-image{width:72px!important;height:118px!important}
+.krish-theme-page .slick-slideshow .overlay-icon{right:0;width:43vw!important;height:43vw!important}
+.krish-theme-page .icon-grid{gap:12px;padding:13px 8px}
+.krish-theme-page [id^="book-details"]{margin:0 12px 22px!important;padding:17px;border-radius:14px}
+.krish-theme-page [id^="book-details"]>.d-flex{flex-direction:column!important;gap:18px}
+.krish-theme-page .book-image{width:100%;height:300px;margin:0 auto}
+.krish-theme-page [id^="book-details"] h3{font-size:21px}
+.krish-theme-page [id^="book-details"] p{font-size:13px}
+.krish-theme-page [id^="book-details"] .d-flex.gap-4{gap:8px!important}
+.krish-theme-page .buyButton{padding:8px 10px!important;font-size:11px}
+}
+</style>
+<style id="krish-active-nav-state">
+.krish-theme-page .navbar .nav-link:hover,
+.krish-theme-page .navbar .nav-link.active {
+    background: var(--krish-navy);
+    color: #fff !important;
+    border-radius: 6px;
+}
+</style>
+<style id="krish-responsive-header-fix">
+        /* Consistent desktop header: reserve space for the logo and distribute links evenly. */
+        .krish-theme-page .navbar {
+            width: 100%;
+            padding: 9px 0;
+        }
+
+        .krish-theme-page .navbar > .container {
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap;
+            width: 100%;
+            max-width: 1500px;
+            padding-left: clamp(16px, 3.4vw, 52px);
+            padding-right: clamp(16px, 3.4vw, 52px);
+            gap: 22px;
+        }
+
+        .krish-theme-page .navbar-brand.LogoContainer {
+            display: inline-flex;
+            flex: 0 0 120px;
+            align-items: center;
+            justify-content: flex-start;
+            width: 120px !important;
+            max-width: 120px;
+            min-width: 100px;
+            margin: 0 !important;
+            padding: 0;
+        }
+
+        .krish-theme-page .navbar-brand.LogoContainer img {
+            display: block;
+            width: auto !important;
+            min-width: 0;
+            max-width: 120px !important;
+            max-height: 58px;
+            height: auto !important;
+            object-fit: contain;
+        }
+
+        .krish-theme-page .navbar .navbar-toggler {
+            flex: 0 0 auto;
+            margin: 0;
+        }
+
+        @media (min-width: 992px) {
+            .krish-theme-page .navbar .navbar-toggler,
+            .krish-theme-page .navbar > .container > .d-lg-none {
+                display: none !important;
+            }
+
+            .krish-theme-page .navbar .navbar-collapse {
+                display: flex !important;
+                flex: 1 1 auto;
+                min-width: 0;
+                justify-content: flex-end;
+                padding: 0;
+            }
+
+            .krish-theme-page .navbar .navbar-nav {
+                display: flex;
+                flex: 1 1 auto;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                width: 100%;
+                min-width: 0;
+                margin: 0 !important;
+                gap: clamp(3px, .65vw, 12px);
+            }
+
+            .krish-theme-page .navbar .nav-item {
+                flex: 0 0 auto;
+                white-space: nowrap;
+            }
+
+            .krish-theme-page .navbar .nav-link {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                white-space: nowrap;
+                font-size: clamp(10px, .88vw, 13px);
+                padding: 12px clamp(6px, .8vw, 12px) !important;
+            }
+        }
+
+        @media (min-width: 992px) and (max-width: 1199.98px) {
+            .krish-theme-page .navbar > .container {
+                gap: 12px;
+                padding-left: 14px;
+                padding-right: 14px;
+            }
+
+            .krish-theme-page .navbar-brand.LogoContainer {
+                flex-basis: 88px;
+                width: 88px !important;
+                min-width: 88px;
+            }
+
+            .krish-theme-page .navbar-brand.LogoContainer img {
+                max-width: 88px !important;
+                max-height: 50px;
+            }
+
+            .krish-theme-page .navbar .navbar-nav {
+                gap: 1px;
+            }
+
+            .krish-theme-page .navbar .nav-link {
+                font-size: 10px;
+                padding: 10px 5px !important;
+            }
+        }
+
+        @media (max-width: 991.98px) {
+            .krish-theme-page .navbar > .container {
+                flex-wrap: wrap;
+                gap: 10px;
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            .krish-theme-page .navbar .navbar-toggler {
+                display: inline-flex !important;
+                order: 0;
+                padding: 7px 10px;
+            }
+
+            .krish-theme-page .navbar-brand.LogoContainer {
+                order: 1;
+                flex: 0 0 auto;
+                width: auto !important;
+                min-width: 0;
+                max-width: 125px;
+                margin-left: auto !important;
+                margin-right: auto !important;
+            }
+
+            .krish-theme-page .navbar-brand.LogoContainer img {
+                max-width: 115px !important;
+                max-height: 48px;
+            }
+
+            .krish-theme-page .navbar > .container > .d-lg-none {
+                display: none !important;
+            }
+
+            .krish-theme-page .navbar .navbar-collapse {
+                order: 3;
+                flex-basis: 100%;
+                width: 100%;
+                margin-top: 8px;
+            }
+
+            .krish-theme-page .navbar .navbar-nav {
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                width: 100%;
+                gap: 3px;
+                margin: 0 !important;
+            }
+
+            .krish-theme-page .navbar .nav-item,
+            .krish-theme-page .navbar .nav-link {
+                width: 100%;
+            }
+
+            .krish-theme-page .navbar .nav-link {
+                justify-content: flex-start;
+                padding: 11px 14px !important;
+                font-size: 13px;
+                white-space: normal;
+            }
+
+            .krish-theme-page .navbar .dropdown-menu {
+                position: static;
+                width: 100%;
+                border: 0;
+                box-shadow: none;
+                background: #f6f8fc;
+                padding: 5px 12px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .krish-theme-page .navbar > .container {
+                padding-left: 12px;
+                padding-right: 12px;
+            }
+
+            .krish-theme-page .navbar-brand.LogoContainer img {
+                max-width: 96px !important;
+                max-height: 43px;
+            }
+        }
+    </style>
+
+<style id="krish-contact-page">
+.krish-theme-page .contactBackground{
+ display:block;width:100%;height:clamp(260px,36vw,430px);object-fit:cover;object-position:center;
+}
+.krish-theme-page .contactContainer{
+ position:relative;z-index:2;width:min(1100px,calc(100% - 32px));margin:-110px auto 55px;
+ padding:clamp(22px,4vw,42px);border:1px solid #e4eaf2;border-radius:20px;
+ background:linear-gradient(135deg,rgba(6,27,54,.97),rgba(18,62,112,.94));
+ box-shadow:0 18px 45px rgba(6,27,54,.22);
+}
+.krish-theme-page .contactContainer .row{align-items:center;row-gap:28px;}
+.krish-theme-page .contactContainer h5{color:var(--krish-navy);font-weight:800;margin:0 0 22px;}
+.krish-theme-page .contactContainer h6{line-height:1.65;overflow-wrap:anywhere;}
+.krish-theme-page .contactContainer .pinContainer{
+ width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;
+ border:1px solid rgba(244,197,66,.5);border-radius:12px;background:rgba(244,197,66,.12);
+}
+.krish-theme-page .contactContainer .pinContainer img{width:24px!important;height:24px!important;object-fit:contain;}
+.krish-theme-page .formmainContainer{
+ padding:clamp(20px,3vw,32px);border-radius:16px;background:#fff;
+ box-shadow:0 12px 30px rgba(0,0,0,.15);
+}
+.krish-theme-page #contactForm .form-control{
+ min-height:48px;padding:12px 14px;border:1px solid #dce4ef;border-radius:9px;
+ color:var(--krish-ink);background:#fbfcfe;box-shadow:none;
+}
+.krish-theme-page #contactForm textarea.form-control{min-height:135px;resize:vertical;}
+.krish-theme-page #contactForm .form-control:focus{
+ border-color:var(--krish-blue);background:#fff;box-shadow:0 0 0 3px rgba(18,62,112,.12);
+}
+.krish-theme-page #contactForm .clickButton{
+ min-height:44px;border:1px solid var(--krish-gold-dark)!important;border-radius:8px;
+ background:var(--krish-gold)!important;color:#172b45!important;font-weight:800;
+ transition:transform .2s,background .2s;
+}
+.krish-theme-page #contactForm .clickButton:hover{transform:translateY(-2px);background:#ffda65!important;}
+.krish-theme-page #alertPlaceholder .alert{font-size:13px;border-radius:8px;}
+@media(max-width:767px){
+ .krish-theme-page .contactBackground{height:240px;}
+ .krish-theme-page .contactContainer{width:calc(100% - 24px);margin:-45px auto 35px;padding:16px;border-radius:15px;}
+ .krish-theme-page .contactContainer .col-sm-6{width:100%;}
+ .krish-theme-page .contactContainer .col-sm-6:first-child{display:block!important;}
+ .krish-theme-page .contactContainer .col-sm-6:first-child .d-flex{margin-bottom:18px!important;}
+ .krish-theme-page .formmainContainer{padding:20px;}
+}
+</style>
+
+
+<style id="krish-contact-layout-overflow-fix">
+/* Keep the contact panel centered and prevent horizontal overflow. */
+.krish-theme-page main > section:has(> div > .contactBackground) {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+}
+.krish-theme-page .contactBackground {
+    width: 100% !important;
+    max-width: 100%;
+    height: clamp(260px, 36vw, 430px);
+    object-fit: cover;
+}
+.krish-theme-page .contactContainer {
+    position: relative;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    display: block;
+    width: min(1100px, calc(100% - 32px)) !important;
+    max-width: 1100px !important;
+    margin: -110px auto 55px !important;
+    box-sizing: border-box;
+}
+.krish-theme-page .contactContainer > .row {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+}
+.krish-theme-page .contactContainer > .row > [class*="col-"] {
+    min-width: 0;
+    box-sizing: border-box;
+}
+.krish-theme-page .formmainContainer {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+@media (max-width: 767px) {
+    .krish-theme-page .contactContainer {
+        width: calc(100% - 24px) !important;
+        max-width: calc(100% - 24px) !important;
+        margin: -45px auto 35px !important;
+    }
+}
+</style>
+
 </head>
 
-<body>
+<body class="krish-theme-page">
 
     <section class="preloader">
         <div class="spinner">
@@ -103,7 +469,7 @@ https://www.tooplate.com/view/2127-little-fashion
                                 <li><a class="dropdown-item" href="YouTubeList.html">Media</a></li>
                                 <li><a class="dropdown-item" href="Editorial.html">Editorial/Peer Review</a></li>
                                 <li><a class="dropdown-item" href="Membership.html">Membership</a></li>
-                                <li><a class="dropdown-item active" href="Contact.html">Contact</a></li>
+                                <li><a class="dropdown-item active" href="Contact.html" aria-current="page">Contact</a></li>
                             </ul>
                         </li>
                     </ul>
@@ -241,7 +607,7 @@ https://www.tooplate.com/view/2127-little-fashion
 
 </body>
 
-</html>
+
 <script>
     document.getElementById("contactForm").addEventListener("submit", function (event) {
         event.preventDefault(); // Prevent form submission
@@ -300,3 +666,5 @@ https://www.tooplate.com/view/2127-little-fashion
 
 
 </script>
+</body>
+</html>

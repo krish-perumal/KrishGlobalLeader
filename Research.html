@@ -483,6 +483,205 @@ https://www.tooplate.com/view/2127-little-fashion
             border-radius: 6px;
         }
     </style>
+
+    <style id="krish-responsive-header-fix">
+        /* Consistent desktop header: reserve space for the logo and distribute links evenly. */
+        .krish-theme-page .navbar {
+            width: 100%;
+            padding: 9px 0;
+        }
+
+        .krish-theme-page .navbar > .container {
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap;
+            width: 100%;
+            max-width: 1500px;
+            padding-left: clamp(16px, 3.4vw, 52px);
+            padding-right: clamp(16px, 3.4vw, 52px);
+            gap: 22px;
+        }
+
+        .krish-theme-page .navbar-brand.LogoContainer {
+            display: inline-flex;
+            flex: 0 0 120px;
+            align-items: center;
+            justify-content: flex-start;
+            width: 120px !important;
+            max-width: 120px;
+            min-width: 100px;
+            margin: 0 !important;
+            padding: 0;
+        }
+
+        .krish-theme-page .navbar-brand.LogoContainer img {
+            display: block;
+            width: auto !important;
+            min-width: 0;
+            max-width: 120px !important;
+            max-height: 58px;
+            height: auto !important;
+            object-fit: contain;
+        }
+
+        .krish-theme-page .navbar .navbar-toggler {
+            flex: 0 0 auto;
+            margin: 0;
+        }
+
+        @media (min-width: 992px) {
+            .krish-theme-page .navbar .navbar-toggler,
+            .krish-theme-page .navbar > .container > .d-lg-none {
+                display: none !important;
+            }
+
+            .krish-theme-page .navbar .navbar-collapse {
+                display: flex !important;
+                flex: 1 1 auto;
+                min-width: 0;
+                justify-content: flex-end;
+                padding: 0;
+            }
+
+            .krish-theme-page .navbar .navbar-nav {
+                display: flex;
+                flex: 1 1 auto;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                width: 100%;
+                min-width: 0;
+                margin: 0 !important;
+                gap: clamp(3px, .65vw, 12px);
+            }
+
+            .krish-theme-page .navbar .nav-item {
+                flex: 0 0 auto;
+                white-space: nowrap;
+            }
+
+            .krish-theme-page .navbar .nav-link {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                white-space: nowrap;
+                font-size: clamp(10px, .88vw, 13px);
+                padding: 12px clamp(6px, .8vw, 12px) !important;
+            }
+        }
+
+        @media (min-width: 992px) and (max-width: 1199.98px) {
+            .krish-theme-page .navbar > .container {
+                gap: 12px;
+                padding-left: 14px;
+                padding-right: 14px;
+            }
+
+            .krish-theme-page .navbar-brand.LogoContainer {
+                flex-basis: 88px;
+                width: 88px !important;
+                min-width: 88px;
+            }
+
+            .krish-theme-page .navbar-brand.LogoContainer img {
+                max-width: 88px !important;
+                max-height: 50px;
+            }
+
+            .krish-theme-page .navbar .navbar-nav {
+                gap: 1px;
+            }
+
+            .krish-theme-page .navbar .nav-link {
+                font-size: 10px;
+                padding: 10px 5px !important;
+            }
+        }
+
+        @media (max-width: 991.98px) {
+            .krish-theme-page .navbar > .container {
+                flex-wrap: wrap;
+                gap: 10px;
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            .krish-theme-page .navbar .navbar-toggler {
+                display: inline-flex !important;
+                order: 0;
+                padding: 7px 10px;
+            }
+
+            .krish-theme-page .navbar-brand.LogoContainer {
+                order: 1;
+                flex: 0 0 auto;
+                width: auto !important;
+                min-width: 0;
+                max-width: 125px;
+                margin-left: auto !important;
+                margin-right: auto !important;
+            }
+
+            .krish-theme-page .navbar-brand.LogoContainer img {
+                max-width: 115px !important;
+                max-height: 48px;
+            }
+
+            .krish-theme-page .navbar > .container > .d-lg-none {
+                display: none !important;
+            }
+
+            .krish-theme-page .navbar .navbar-collapse {
+                order: 3;
+                flex-basis: 100%;
+                width: 100%;
+                margin-top: 8px;
+            }
+
+            .krish-theme-page .navbar .navbar-nav {
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                width: 100%;
+                gap: 3px;
+                margin: 0 !important;
+            }
+
+            .krish-theme-page .navbar .nav-item,
+            .krish-theme-page .navbar .nav-link {
+                width: 100%;
+            }
+
+            .krish-theme-page .navbar .nav-link {
+                justify-content: flex-start;
+                padding: 11px 14px !important;
+                font-size: 13px;
+                white-space: normal;
+            }
+
+            .krish-theme-page .navbar .dropdown-menu {
+                position: static;
+                width: 100%;
+                border: 0;
+                box-shadow: none;
+                background: #f6f8fc;
+                padding: 5px 12px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .krish-theme-page .navbar > .container {
+                padding-left: 12px;
+                padding-right: 12px;
+            }
+
+            .krish-theme-page .navbar-brand.LogoContainer img {
+                max-width: 96px !important;
+                max-height: 43px;
+            }
+        }
+    </style>
+
 </head>
 
 <body class="krish-theme-page">
